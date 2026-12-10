@@ -6,10 +6,11 @@
   <title>志強的第一個家⋮作品集中池⋮ - Paint</title>
   <style>
     /* ==========================================================================
-       1. 色彩與版面變數設定
+       1. 色彩與字體變數（嚴格使用 #FB9966、#00AA90、#005CAF 與白色格線）
        ========================================================================== */
     :root {
       --coral: #FB9966;
+      --coral-75: rgba(251, 153, 102, 0.75);
       --coral-55: rgba(251, 153, 102, 0.55);
       --coral-35: rgba(251, 153, 102, 0.35);
       --coral-20: rgba(251, 153, 102, 0.20);
@@ -108,7 +109,7 @@
     }
 
     /* ==========================================================================
-       3. 小畫家視窗外框與控制列
+       3. 小畫家視窗外框、標題列與選單列
        ========================================================================== */
     .paint-window {
       position: relative;
@@ -254,7 +255,7 @@
     }
 
     /* ==========================================================================
-       4. 球池畫布與工作區
+       4. 背景球池畫布與工作區
        ========================================================================== */
     .paint-workspace {
       position: relative;
@@ -300,7 +301,8 @@
     .workspace-content .interactive-card,
     .workspace-content button,
     .workspace-content a,
-    .workspace-content .crt-monitor {
+    .workspace-content .crt-monitor,
+    .workspace-content .toy-ball-item {
       pointer-events: auto;
     }
 
@@ -414,11 +416,16 @@
       border-radius: 8px;
       cursor: pointer;
       text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.14s ease, color 0.14s ease;
     }
 
     .retro-btn:hover {
       background: var(--coral);
       color: var(--blue);
+    }
+
+    .retro-btn:active {
+      transform: scale(0.97);
     }
 
     .retro-btn--coral {
@@ -450,7 +457,40 @@
       font-weight: 800;
     }
 
-    /* 關於分頁 */
+    /* 關於分頁：遊戲提示框 + 自我介紹 */
+    .game-alert-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--blue-95);
+      border: 2px solid var(--coral);
+      box-shadow: inset 0 0 0 1px var(--teal), 0 6px 14px var(--blue-70);
+    }
+
+    .game-alert-lead {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(14px, 1.5vw, 16px);
+      font-weight: 800;
+      color: var(--coral);
+      letter-spacing: 0.04em;
+    }
+
+    .game-alert-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--teal);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
     .about-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -502,14 +542,40 @@
       color: var(--coral);
     }
 
-    /* 球池小電視卡片 */
+    .intro-message-card {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--blue-85);
+      border: 1.5px solid var(--teal);
+      font-size: clamp(14.5px, 1.4vw, 17px);
+      font-weight: 600;
+      line-height: 1.9;
+      color: var(--coral);
+      white-space: pre-line;
+    }
+
+    /* 球池分頁：篩選、打亂/抽獎列、球池舞台與自由亂動展示球 */
     .section-top-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ballpit-action-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--blue-85);
+      border: 1.5px solid var(--teal);
     }
 
     .pill-filter-group {
@@ -535,9 +601,127 @@
       border-color: var(--teal);
     }
 
+    .ballpit-stage {
+      position: relative;
+      min-height: 500px;
+      padding: clamp(18px, 2.5vw, 26px);
+      border-radius: 14px;
+      border: 2px solid var(--coral);
+      background:
+        radial-gradient(circle at 22% 18%, var(--coral-35), transparent 45%),
+        radial-gradient(circle at 78% 24%, var(--teal-35), transparent 48%),
+        linear-gradient(160deg, var(--blue-85) 0%, var(--teal-55) 55%, var(--coral-35) 100%);
+      box-shadow: inset 0 0 36px var(--blue-70);
+      overflow: hidden;
+    }
+
+    .ballpit-toy-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: clamp(14px, 2vw, 22px);
+      justify-items: center;
+      align-items: center;
+    }
+
+    .ballpit-toy-grid.is-free-roaming {
+      display: block;
+      width: 100%;
+      height: 540px;
+    }
+
+    .ballpit-toy-grid.is-free-roaming .toy-ball-item {
+      position: absolute;
+      top: 0;
+      left: 0;
+      animation: none;
+    }
+
+    .toy-ball-item {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      padding: 6px;
+      cursor: pointer;
+      user-select: none;
+      border: 2px solid var(--coral);
+      box-shadow:
+        inset -8px -10px 18px var(--blue-85),
+        inset 6px 8px 14px var(--coral-75),
+        0 10px 18px var(--blue-70);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .toy-ball-item:hover {
+      border-color: var(--teal);
+      box-shadow:
+        inset -8px -10px 18px var(--blue-85),
+        inset 6px 8px 14px var(--coral-75),
+        0 14px 24px var(--blue-85);
+    }
+
+    .toy-ball-item.is-drawn {
+      border-color: var(--teal);
+      box-shadow:
+        0 0 0 4px var(--coral),
+        0 16px 28px var(--blue-95);
+    }
+
+    .toy-ball-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid var(--teal);
+      background: var(--blue-95);
+    }
+
+    .toy-ball-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .toy-ball-gloss {
+      position: absolute;
+      top: 11%;
+      left: 16%;
+      width: 34%;
+      height: 18%;
+      border-radius: 50%;
+      background: var(--teal-35);
+      transform: rotate(-24deg);
+      pointer-events: none;
+    }
+
+    .toy-ball-label {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      z-index: 3;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--blue-95);
+      border: 1px solid var(--coral);
+      color: var(--coral);
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    /* 影院小電視卡片 */
     .crt-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 11px;
     }
 
@@ -585,6 +769,13 @@
       border-radius: 6px;
       background: var(--blue-85);
       border: 1px solid var(--teal);
+    }
+
+    .crt-deck-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
     }
 
     .crt-channel-tag {
@@ -653,7 +844,7 @@
       border: 1px solid var(--teal);
     }
 
-    /* 大圖燈箱 */
+    /* 大圖燈箱與提示訊息 */
     .artwork-lightbox {
       position: fixed;
       inset: 0;
@@ -787,8 +978,16 @@
       <div id="window-ballpit" title="點擊空白處可投入彩球"></div>
 
       <main class="workspace-content">
-        <!-- 關於 / ABOUT -->
+        <!-- 1. 關於 / ABOUT -->
         <section id="tab-about" class="tab-panel is-active">
+          <div class="game-alert-box interactive-card" role="status">
+            <div class="game-alert-lead">
+              <span class="game-alert-badge mono-font">EVENT</span>
+              <span>▶ 你跌進了之七的球池。</span>
+            </div>
+            <span class="mono-font" style="font-size:11px; color:var(--teal); font-weight:700;">BALLPIT ENTERED</span>
+          </div>
+
           <div class="retro-card interactive-card">
             <div class="about-grid">
               <div class="avatar-crt-housing">
@@ -805,15 +1004,18 @@
               <div>
                 <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
                   <div>
-                    <p class="eyebrow-tag mono-font">ILLUSTRATION · GAMING · BALLPIT</p>
+                    <p class="eyebrow-tag mono-font">ILLUSTRATION · GAMING · COMICS</p>
                     <h2 class="heading-main">之七 / 志強</h2>
                   </div>
-                  <span class="status-pill mono-font">BALLPIT PREVIEW</span>
                 </div>
 
-                <p style="margin:14px 0 0; font-size:clamp(16px, 1.55vw, 19.5px); font-weight:600; line-height:1.95; letter-spacing:0.03em; color:var(--coral);">
-                  我是之七，也可以叫我志強。目前正在朝著全職繪師努力，這邊是我的作品集中地，有各種插圖、Q版、影片剪輯......等等，歡迎看看之七的作品，有喜作品風格都歡迎聯繫委託之七！
-                </p>
+                <div class="intro-message-card">我是之七，可以叫我志強。
+
+球池裡含有：
+🟠正比插圖、Q版
+🟢短影片剪輯
+
+可供欣賞，如果看到喜歡的作品，隨時歡迎聯絡委託之七。</div>
 
                 <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
                   <button type="button" data-jump-tab="gallery" class="retro-btn retro-btn--coral">前往球池 / BALLPIT →</button>
@@ -832,11 +1034,11 @@
           </div>
         </section>
 
-        <!-- 球池 / BALLPIT -->
+        <!-- 2. 球池 / BALLPIT -->
         <section id="tab-gallery" class="tab-panel">
           <div class="section-top-bar">
             <div>
-              <p class="eyebrow-tag mono-font">BALLPIT · MINI CRT TELEVISION ARCHIVE</p>
+              <p class="eyebrow-tag mono-font">BALLPIT · PLASTIC BALL SHOWCASE</p>
               <h2 class="heading-main">球池 / BALLPIT</h2>
             </div>
 
@@ -851,10 +1053,22 @@
             </div>
           </div>
 
-          <div id="gallery-crt-grid" class="crt-grid"></div>
+          <div class="ballpit-action-toolbar interactive-card">
+            <span class="mono-font" style="font-size:11.5px; color:var(--coral); font-weight:700;">
+              球池機關
+            </span>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" id="btn-draw-ball" class="retro-btn retro-btn--coral">打亂並抽一顆球</button>
+              <button type="button" id="btn-align-pool" class="retro-btn retro-btn--blue">整齊排列</button>
+            </div>
+          </div>
+
+          <div class="ballpit-stage interactive-card">
+            <div id="gallery-crt-grid" class="ballpit-toy-grid"></div>
+          </div>
         </section>
 
-        <!-- 影院 / MOVIES -->
+        <!-- 3. 影院 / MOVIES -->
         <section id="tab-movies" class="tab-panel">
           <div class="section-top-bar">
             <div>
@@ -892,7 +1106,7 @@
           <div id="movie-channel-cards" class="crt-grid"></div>
         </section>
 
-        <!-- 連結 / LINKS -->
+        <!-- 4. 連結 / LINKS -->
         <section id="tab-links" class="tab-panel">
           <div class="section-top-bar">
             <div>
@@ -917,7 +1131,7 @@
 
     <footer class="paint-statusbar">
       <div id="paint-status-msg" class="status-text-box">
-        提示：切換上方分頁或點擊球池作品卡片即可放大檢視並切換下一張！
+        提示：切換上方分頁，或在球池點選打亂並抽一顆球隨機抽獎、整齊排列恢復網格
       </div>
       <div class="status-palette-box mono-font">
         <span class="swatch-dot" style="background:#FB9966;"></span>
@@ -966,10 +1180,9 @@
   <script>
     const PREVIEW_DATA = {
       backdropUrls: [
-        "https://imgur.com/wyMwWte",
         "https://i.imgur.com/wyMwWte.jpg",
         "https://i.imgur.com/wyMwWte.png",
-        "https://i.imgur.com/wyMwWte.gif"
+        "https://imgur.com/wyMwWte"
       ],
       gallery: [
         {
@@ -977,55 +1190,55 @@
           category: "VTUBER",
           categoryLabel: "V皮集中",
           title: "雪月Yuzuki【個人勢】",
-          description: "雪月Yuzuki【個人勢】V皮集中收錄，負責項目為V皮繪製拆建、三視圖繪製排版、初配信圖排版，支援在卡片與大圖燈箱內切換多張展示圖片。",
+          description: "雪月Yuzuki【個人勢】V皮集中收錄，負責項目為V皮繪製拆建、三視圖繪製排版、初配信圖排版，支援在燈箱內切換多張展示圖片。",
           imageUrl: [
-            "https://imgur.com/6K2hVwR",
-            "https://imgur.com/8Kd7PKF",
-            "https://imgur.com/nJY4BZd",
-            "https://imgur.com/obkQEBG"
+            "https://i.imgur.com/6K2hVwR.jpg",
+            "https://i.imgur.com/8Kd7PKF.jpg",
+            "https://i.imgur.com/nJY4BZd.jpg",
+            "https://i.imgur.com/obkQEBG.jpg"
           ],
           accent: "#FB9966"
         },
-        { id: "illust-01", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 01", imageUrl: "https://imgur.com/J6zC15q", accent: "#FB9966" },
-        { id: "illust-02", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 02", imageUrl: "https://imgur.com/Q2v9zmv", accent: "#00AA90" },
-        { id: "illust-03", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 03", imageUrl: "https://imgur.com/6EGbnjr", accent: "#005CAF" },
-        { id: "illust-04", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 04", imageUrl: "https://imgur.com/dDFAvXR", accent: "#FB9966" },
-        { id: "illust-05", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 05", imageUrl: "https://imgur.com/IVK5iRm", accent: "#00AA90" },
-        { id: "illust-06", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 06", imageUrl: "https://imgur.com/uxEulgM", accent: "#005CAF" },
-        { id: "chibi-01", category: "CHIBI", categoryLabel: "Q版", title: "Q版 01", imageUrl: "https://imgur.com/VPnaV20", accent: "#FB9966" },
-        { id: "chibi-02", category: "CHIBI", categoryLabel: "Q版", title: "Q版 02", imageUrl: "https://imgur.com/63b4ook", accent: "#00AA90" },
-        { id: "chibi-03", category: "CHIBI", categoryLabel: "Q版", title: "Q版 03", imageUrl: "https://imgur.com/8UFb8t3", accent: "#005CAF" },
-        { id: "chibi-04", category: "CHIBI", categoryLabel: "Q版", title: "Q版 04", imageUrl: "https://imgur.com/X2ds50H", accent: "#FB9966" },
-        { id: "chibi-05", category: "CHIBI", categoryLabel: "Q版", title: "Q版 05", imageUrl: "https://imgur.com/HPi8ewg", accent: "#00AA90" },
-        { id: "chibi-06", category: "CHIBI", categoryLabel: "Q版", title: "Q版 06", imageUrl: "https://imgur.com/ExKoqUx", accent: "#005CAF" },
-        { id: "chibi-07", category: "CHIBI", categoryLabel: "Q版", title: "Q版 07", imageUrl: "https://imgur.com/IBg9XOK", accent: "#FB9966" },
-        { id: "chibi-08", category: "CHIBI", categoryLabel: "Q版", title: "Q版 08", imageUrl: "https://imgur.com/wJbQ8gc", accent: "#00AA90" },
-        { id: "chibi-09", category: "CHIBI", categoryLabel: "Q版", title: "Q版 09", imageUrl: "https://imgur.com/wtCYI1s", accent: "#005CAF" },
-        { id: "chibi-10", category: "CHIBI", categoryLabel: "Q版", title: "Q版 10", imageUrl: "https://imgur.com/QIhA1AB", accent: "#FB9966" },
-        { id: "avatar-01", category: "AVATAR", categoryLabel: "頭像", title: "頭像 01", imageUrl: "https://imgur.com/K6FBrpe", accent: "#FB9966" },
-        { id: "sticker-01", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 01", imageUrl: "https://imgur.com/jyKaVpH", accent: "#FB9966" },
-        { id: "sticker-02", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 02", imageUrl: "https://imgur.com/Qr6LSIV", accent: "#00AA90" },
-        { id: "sticker-03", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 03", imageUrl: "https://imgur.com/wegEyAj", accent: "#005CAF" },
-        { id: "sticker-04", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 04", imageUrl: "https://imgur.com/HnzH08T", accent: "#FB9966" },
-        { id: "sticker-05", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 05", imageUrl: "https://imgur.com/pqJAH1W", accent: "#00AA90" },
-        { id: "sticker-06", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 06", imageUrl: "https://imgur.com/2kzgL4n", accent: "#005CAF" },
-        { id: "sticker-07", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 07", imageUrl: "https://imgur.com/vRg4vn7", accent: "#FB9966" },
-        { id: "sticker-08", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 08", imageUrl: "https://imgur.com/3W9VzyD", accent: "#00AA90" },
-        { id: "sticker-09", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 09", imageUrl: "https://imgur.com/0lTEEMH", accent: "#005CAF" },
-        { id: "sticker-10", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 10", imageUrl: "https://imgur.com/MgsP29R", accent: "#FB9966" },
-        { id: "sticker-11", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 11", imageUrl: "https://imgur.com/M0yqBon", accent: "#00AA90" },
-        { id: "sticker-12", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 12", imageUrl: "https://imgur.com/X2HoK1c", accent: "#005CAF" },
-        { id: "sticker-13", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 13", imageUrl: "https://imgur.com/phKGrOQ", accent: "#FB9966" },
-        { id: "surprise-01", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 01", imageUrl: "https://imgur.com/TJYmZh6", accent: "#FB9966" },
-        { id: "surprise-02", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 02", imageUrl: "https://imgur.com/Y0gHXyy", accent: "#00AA90" },
-        { id: "surprise-03", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 03", imageUrl: "https://imgur.com/3SGIsMW", accent: "#005CAF" },
-        { id: "surprise-04", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 04", imageUrl: "https://imgur.com/FKb3vRi", accent: "#FB9966" },
-        { id: "surprise-05", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 05", imageUrl: "https://imgur.com/6agDACD", accent: "#00AA90" },
-        { id: "surprise-06", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 06", imageUrl: "https://imgur.com/XEYPHoi", accent: "#005CAF" }
+        { id: "illust-01", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 01", imageUrl: "https://i.imgur.com/J6zC15q.jpg", accent: "#FB9966" },
+        { id: "illust-02", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 02", imageUrl: "https://i.imgur.com/Q2v9zmv.jpg", accent: "#00AA90" },
+        { id: "illust-03", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 03", imageUrl: "https://i.imgur.com/6EGbnjr.jpg", accent: "#005CAF" },
+        { id: "illust-04", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 04", imageUrl: "https://i.imgur.com/dDFAvXR.jpg", accent: "#FB9966" },
+        { id: "illust-05", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 05", imageUrl: "https://i.imgur.com/IVK5iRm.jpg", accent: "#00AA90" },
+        { id: "illust-06", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 06", imageUrl: "https://i.imgur.com/uxEulgM.jpg", accent: "#005CAF" },
+        { id: "chibi-01", category: "CHIBI", categoryLabel: "Q版", title: "Q版 01", imageUrl: "https://i.imgur.com/VPnaV20.jpg", accent: "#FB9966" },
+        { id: "chibi-02", category: "CHIBI", categoryLabel: "Q版", title: "Q版 02", imageUrl: "https://i.imgur.com/63b4ook.jpg", accent: "#00AA90" },
+        { id: "chibi-03", category: "CHIBI", categoryLabel: "Q版", title: "Q版 03", imageUrl: "https://i.imgur.com/8UFb8t3.jpg", accent: "#005CAF" },
+        { id: "chibi-04", category: "CHIBI", categoryLabel: "Q版", title: "Q版 04", imageUrl: "https://i.imgur.com/X2ds50H.jpg", accent: "#FB9966" },
+        { id: "chibi-05", category: "CHIBI", categoryLabel: "Q版", title: "Q版 05", imageUrl: "https://i.imgur.com/HPi8ewg.jpg", accent: "#00AA90" },
+        { id: "chibi-06", category: "CHIBI", categoryLabel: "Q版", title: "Q版 06", imageUrl: "https://i.imgur.com/ExKoqUx.jpg", accent: "#005CAF" },
+        { id: "chibi-07", category: "CHIBI", categoryLabel: "Q版", title: "Q版 07", imageUrl: "https://i.imgur.com/IBg9XOK.jpg", accent: "#FB9966" },
+        { id: "chibi-08", category: "CHIBI", categoryLabel: "Q版", title: "Q版 08", imageUrl: "https://i.imgur.com/wJbQ8gc.jpg", accent: "#00AA90" },
+        { id: "chibi-09", category: "CHIBI", categoryLabel: "Q版", title: "Q版 09", imageUrl: "https://i.imgur.com/wtCYI1s.jpg", accent: "#005CAF" },
+        { id: "chibi-10", category: "CHIBI", categoryLabel: "Q版", title: "Q版 10", imageUrl: "https://i.imgur.com/QIhA1AB.jpg", accent: "#FB9966" },
+        { id: "avatar-01", category: "AVATAR", categoryLabel: "頭像", title: "頭像 01", imageUrl: "https://i.imgur.com/K6FBrpe.jpg", accent: "#FB9966" },
+        { id: "sticker-01", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 01", imageUrl: "https://i.imgur.com/jyKaVpH.jpg", accent: "#FB9966" },
+        { id: "sticker-02", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 02", imageUrl: "https://i.imgur.com/Qr6LSIV.jpg", accent: "#00AA90" },
+        { id: "sticker-03", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 03", imageUrl: "https://i.imgur.com/wegEyAj.jpg", accent: "#005CAF" },
+        { id: "sticker-04", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 04", imageUrl: "https://i.imgur.com/HnzH08T.jpg", accent: "#FB9966" },
+        { id: "sticker-05", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 05", imageUrl: "https://i.imgur.com/pqJAH1W.jpg", accent: "#00AA90" },
+        { id: "sticker-06", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 06", imageUrl: "https://i.imgur.com/2kzgL4n.jpg", accent: "#005CAF" },
+        { id: "sticker-07", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 07", imageUrl: "https://i.imgur.com/vRg4vn7.jpg", accent: "#FB9966" },
+        { id: "sticker-08", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 08", imageUrl: "https://i.imgur.com/3W9VzyD.jpg", accent: "#00AA90" },
+        { id: "sticker-09", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 09", imageUrl: "https://i.imgur.com/0lTEEMH.jpg", accent: "#005CAF" },
+        { id: "sticker-10", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 10", imageUrl: "https://i.imgur.com/MgsP29R.jpg", accent: "#FB9966" },
+        { id: "sticker-11", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 11", imageUrl: "https://i.imgur.com/M0yqBon.jpg", accent: "#00AA90" },
+        { id: "sticker-12", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 12", imageUrl: "https://i.imgur.com/X2HoK1c.jpg", accent: "#005CAF" },
+        { id: "sticker-13", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 13", imageUrl: "https://i.imgur.com/phKGrOQ.jpg", accent: "#FB9966" },
+        { id: "surprise-01", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 01", imageUrl: "https://i.imgur.com/TJYmZh6.jpg", accent: "#FB9966" },
+        { id: "surprise-02", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 02", imageUrl: "https://i.imgur.com/Y0gHXyy.jpg", accent: "#00AA90" },
+        { id: "surprise-03", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 03", imageUrl: "https://i.imgur.com/3SGIsMW.jpg", accent: "#005CAF" },
+        { id: "surprise-04", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 04", imageUrl: "https://i.imgur.com/FKb3vRi.jpg", accent: "#FB9966" },
+        { id: "surprise-05", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 05", imageUrl: "https://i.imgur.com/6agDACD.jpg", accent: "#00AA90" },
+        { id: "surprise-06", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 06", imageUrl: "https://i.imgur.com/XEYPHoi.jpg", accent: "#005CAF" }
       ],
       avatars: [
-        "https://imgur.com/VPnaV20",
-        "https://imgur.com/K6FBrpe"
+        "https://i.imgur.com/VPnaV20.jpg",
+        "https://i.imgur.com/K6FBrpe.jpg"
       ],
       videos: [
         {
@@ -1110,6 +1323,8 @@
       galleryFilter: "ALL",
       galleryViewList: [],
       cardImageIndices: {},
+      drawnBallIndex: -1,
+      isDrawingLottery: false,
       lightboxIndex: -1,
       lightboxSubIndex: 0,
       movieChannelIdx: 0,
@@ -1221,8 +1436,11 @@
 
     function bindImageWithFallback(imgEl, urlList, fallbackDataUri) {
       if (!imgEl) return;
+      imgEl.decoding = "async";
+      imgEl.referrerPolicy = "no-referrer";
       const sources = expandImageSources(urlList);
       let idx = 0;
+
       function tryNext() {
         if (idx < sources.length) {
           const currentUrl = sources[idx];
@@ -1266,10 +1484,13 @@
       }
     };
 
+    /* ==========================================================================
+       背景球池物理
+       ========================================================================== */
     const BallPit = {
       items: [],
       rafId: null,
-      maxSpheres: 30,
+      maxSpheres: 26,
 
       init() {
         const container = document.getElementById("window-ballpit");
@@ -1416,6 +1637,93 @@
       }
     };
 
+    /* ==========================================================================
+       球池展示球自由亂動物理引擎（打亂後持續亂動與邊緣反彈）
+       ========================================================================== */
+    const GalleryRoamPhysics = {
+      bodies: [],
+      rafId: null,
+
+      stop() {
+        if (this.rafId) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+        this.bodies = [];
+      },
+
+      start(gridEl, ballNodes) {
+        this.stop();
+        if (!gridEl || !ballNodes || ballNodes.length === 0) return;
+
+        const width = Math.max(gridEl.clientWidth || 760, 260);
+        const height = Math.max(gridEl.clientHeight || 540, 360);
+
+        this.bodies = ballNodes.map(function createBody(el) {
+          const size = Math.max(el.offsetWidth || 132, 100);
+          const maxX = Math.max(4, width - size - 4);
+          const maxY = Math.max(4, height - size - 4);
+          const x = Math.random() * maxX;
+          const y = Math.random() * maxY;
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.2 + Math.random() * 1.5;
+          const vx = Math.cos(angle) * speed;
+          const vy = Math.sin(angle) * speed;
+          const rot = (Math.random() - 0.5) * 16;
+          const vRot = (Math.random() - 0.5) * 0.7;
+
+          el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + rot.toFixed(1) + "deg)";
+          return { el: el, x: x, y: y, size: size, vx: vx, vy: vy, rot: rot, vRot: vRot };
+        });
+
+        const step = function tickRoam() {
+          const curW = Math.max(gridEl.clientWidth || 760, 260);
+          const curH = Math.max(gridEl.clientHeight || 540, 360);
+
+          for (let i = 0; i < GalleryRoamPhysics.bodies.length; i += 1) {
+            const b = GalleryRoamPhysics.bodies[i];
+            b.x += b.vx;
+            b.y += b.vy;
+            b.rot += b.vRot;
+
+            const limitX = Math.max(0, curW - b.size);
+            const limitY = Math.max(0, curH - b.size);
+
+            if (b.x <= 0) {
+              b.x = 0;
+              b.vx = Math.abs(b.vx);
+            } else if (b.x >= limitX) {
+              b.x = limitX;
+              b.vx = -Math.abs(b.vx);
+            }
+
+            if (b.y <= 0) {
+              b.y = 0;
+              b.vy = Math.abs(b.vy);
+            } else if (b.y >= limitY) {
+              b.y = limitY;
+              b.vy = -Math.abs(b.vy);
+            }
+
+            const currentSpeed = Math.hypot(b.vx, b.vy);
+            if (currentSpeed > 3.0) {
+              b.vx = (b.vx / currentSpeed) * 2.1;
+              b.vy = (b.vy / currentSpeed) * 2.1;
+            } else if (currentSpeed < 0.75) {
+              b.vx = (b.vx || 0.8) * 1.15;
+              b.vy = (b.vy || 0.8) * 1.15;
+            }
+
+            b.el.style.transform = "translate3d(" + b.x.toFixed(1) + "px," + b.y.toFixed(1) + "px,0) rotate(" + b.rot.toFixed(1) + "deg)";
+          }
+
+          GalleryRoamPhysics.rafId = requestAnimationFrame(step);
+        };
+
+        this.rafId = requestAnimationFrame(step);
+      }
+    };
+
     function switchTab(tabKey) {
       const allowedTabs = ["about", "gallery", "movies", "links"];
       if (allowedTabs.indexOf(tabKey) === -1) return;
@@ -1429,6 +1737,10 @@
       document.querySelectorAll("#paint-menubar .paint-menu-tab[data-tab]").forEach(function syncTabBtn(btn) {
         btn.classList.toggle("is-active", btn.dataset.tab === tabKey);
       });
+
+      if (tabKey !== "gallery") {
+        GalleryRoamPhysics.stop();
+      }
     }
 
     function getWorkImages(work) {
@@ -1444,6 +1756,15 @@
       if (imgs.length === 0) return "";
       const safeSub = ((Number(subIdx || 0) % imgs.length) + imgs.length) % imgs.length;
       return imgs[safeSub];
+    }
+
+    function getCurrentGalleryItems() {
+      if (!Array.isArray(PREVIEW_DATA.gallery)) return [];
+      return state.galleryFilter === "ALL"
+        ? PREVIEW_DATA.gallery
+        : PREVIEW_DATA.gallery.filter(function matchCategory(work) {
+            return work && work.category === state.galleryFilter;
+          });
     }
 
     function openArtworkLightbox(index, subIdx) {
@@ -1564,84 +1885,146 @@
     function renderGalleryTab() {
       const grid = document.getElementById("gallery-crt-grid");
       if (!grid) return;
+
+      GalleryRoamPhysics.stop();
+      grid.classList.remove("is-free-roaming");
+
       const catLabel = GALLERY_CATEGORY_LABELS[state.galleryFilter] || "全部 ALL";
       const items = getCurrentGalleryItems();
       state.galleryViewList = items;
 
       if (items.length === 0) {
-        const emptySvg = buildCrtArtworkFallbackSvg("V皮集中 · 暫無項目", catLabel, "#00AA90");
         grid.innerHTML =
-          "<article class='crt-tv-unit interactive-card' style='grid-column: 1 / -1;'>" +
-            "<div class='crt-monitor' style='aspect-ratio: 16 / 5; display:flex; align-items:center; justify-content:center;'>" +
-              "<img src='" + escapeAttr(emptySvg) + "' alt='" + escapeAttr(catLabel) + "' />" +
-              "<div class='crt-scanline-overlay'></div>" +
-            "</div>" +
-            "<div class='crt-panel-deck'>" +
-              "<div class='crt-deck-header'>" +
-                "<div style='display:flex; align-items:center; gap:7px;'>" +
-                  "<span class='crt-channel-tag mono-font'>VTUBER</span>" +
-                  "<h3 style='margin:0; font-size:13px; font-weight:800; color:var(--coral);'>" + escapeHtml(catLabel) + "</h3>" +
-                "</div>" +
-                "<span class='mono-font' style='font-size:11px; color:var(--teal); font-weight:700;'>0 ITEMS</span>" +
-              "</div>" +
-              "<p style='margin:6px 0 0; font-size:12px; color:var(--teal);'>「" + escapeHtml(catLabel) + "」分類目前無項目。</p>" +
-            "</div>" +
-          "</article>";
+          "<div class='retro-card' style='grid-column: 1 / -1; text-align: center; padding: 24px 16px;'>" +
+            "<div style='font-size: 14px; font-weight: 800; color: var(--coral);'>「" + escapeHtml(catLabel) + "」分類目前無項目</div>" +
+          "</div>";
         return;
       }
 
-      grid.innerHTML = items.map(function buildGalleryTvCard(work, idx) {
-        const chCode = "CH-" + String(idx + 1).padStart(2, "0");
+      grid.innerHTML = items.map(function buildBallItem(work, idx) {
         const badgeText = work.categoryLabel || catLabel;
-        const imgs = getWorkImages(work);
-        const subIdx = imgs.length > 0 ? (((state.cardImageIndices[work.id] || 0) % imgs.length) + imgs.length) % imgs.length : 0;
         const fallbackSvg = buildCrtArtworkFallbackSvg(work.title || badgeText, badgeText, work.accent);
-
-        const multiControls = imgs.length > 1
-          ? "<div style='display:flex; align-items:center; justify-content:space-between; gap:4px; margin-top:6px; padding-top:5px; border-top:1px dashed var(--teal);'>" +
-              "<button type='button' class='retro-btn' style='font-size:10px; padding:2px 6px;' data-cycle-work='" + escapeAttr(work.id || String(idx)) + "' data-cycle-dir='-1'>◀</button>" +
-              "<span class='mono-font' style='font-size:10px; color:var(--coral); font-weight:700;'>圖 " + (subIdx + 1) + " / " + imgs.length + "</span>" +
-              "<button type='button' class='retro-btn retro-btn--teal' style='font-size:10px; padding:2px 6px;' data-cycle-work='" + escapeAttr(work.id || String(idx)) + "' data-cycle-dir='1'>▶</button>" +
-            "</div>"
-          : "";
-
-        const descHtml = work.description
-          ? "<p style='margin:6px 0 0; font-size:11px; line-height:1.5; color:var(--coral);'>" + escapeHtml(work.description) + "</p>"
-          : "";
+        const isDrawnCls = idx === state.drawnBallIndex ? " is-drawn" : "";
+        const grad = SPHERE_GRADIENTS[idx % SPHERE_GRADIENTS.length];
 
         return (
-          "<article class='crt-tv-unit interactive-card'>" +
-            "<div id='gallery-screen-" + escapeAttr(work.id || String(idx)) + "' data-open-lightbox='" + idx + "' title='點擊觀看大圖' class='crt-monitor'>" +
+          "<div id='gallery-ball-" + escapeAttr(work.id || String(idx)) + "' " +
+            "data-open-lightbox='" + idx + "' " +
+            "title='" + escapeAttr((work.title || badgeText) + " - 點擊看大圖") + "' " +
+            "class='toy-ball-item" + isDrawnCls + "' " +
+            "style='background:" + grad + ";'>" +
+            "<div class='toy-ball-inner'>" +
               "<img src='" + escapeAttr(fallbackSvg) + "' alt='" + escapeAttr(work.title || badgeText) + "' />" +
-              "<div class='crt-scanline-overlay'></div>" +
+              "<div class='toy-ball-gloss'></div>" +
             "</div>" +
-            "<div class='crt-panel-deck'>" +
-              "<div class='crt-deck-header'>" +
-                "<div style='display:flex; align-items:center; gap:6px; min-width:0;'>" +
-                  "<span class='crt-channel-tag mono-font'>" + chCode + "</span>" +
-                  "<h3 style='margin:0; font-size:12.5px; font-weight:800; color:var(--coral); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer;' data-open-lightbox='" + idx + "'>" + escapeHtml(work.title || badgeText) + "</h3>" +
-                "</div>" +
-                "<span class='mono-font' style='font-size:10px; color:var(--teal); font-weight:700;'>CRT</span>" +
-              "</div>" +
-              descHtml +
-              "<div style='display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:6px;'>" +
-                "<span style='font-size:11px; color:var(--teal); font-weight:700;'>" + escapeHtml(badgeText) + "</span>" +
-                "<button type='button' class='retro-btn' style='font-size:10px; padding:2px 7px;' data-open-lightbox='" + idx + "'>放大檢視</button>" +
-              "</div>" +
-              multiControls +
-            "</div>" +
-          "</article>"
+          "</div>"
         );
       }).join("");
 
-      items.forEach(function applyGalleryImage(work, idx) {
-        const screen = document.getElementById("gallery-screen-" + (work.id || String(idx)));
-        const img = screen ? screen.querySelector("img") : null;
+      items.forEach(function applyBallImage(work, idx) {
+        const ballEl = document.getElementById("gallery-ball-" + (work.id || String(idx)));
+        const img = ballEl ? ballEl.querySelector("img") : null;
         const badgeText = work.categoryLabel || catLabel;
         const subIdx = state.cardImageIndices[work.id] || 0;
         const activeUrl = getWorkActiveImage(work, subIdx);
         bindImageWithFallback(img, activeUrl, buildCrtArtworkFallbackSvg(work.title || badgeText, badgeText, work.accent));
       });
+    }
+
+    function scrambleGalleryPoolDom() {
+      const grid = document.getElementById("gallery-crt-grid");
+      if (!grid) return [];
+      const balls = Array.from(grid.querySelectorAll(".toy-ball-item[data-open-lightbox]"));
+      if (balls.length <= 1) return balls;
+
+      for (let i = balls.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = balls[i];
+        balls[i] = balls[j];
+        balls[j] = temp;
+      }
+
+      balls.forEach(function reattach(ball) {
+        grid.appendChild(ball);
+      });
+
+      grid.classList.add("is-free-roaming");
+      GalleryRoamPhysics.start(grid, balls);
+      return balls;
+    }
+
+    function shuffleGalleryPool() {
+      const balls = scrambleGalleryPoolDom();
+      if (!balls || balls.length <= 1) return;
+
+      BubbleAudio.pop(1.18);
+      showRetroToast("已打亂球池，展示球持續自由亂動中");
+      setStatusBar("已打亂 " + balls.length + " 顆展示球，球池內自由亂動中，點擊球看大圖");
+    }
+
+    function alignGalleryPool() {
+      GalleryRoamPhysics.stop();
+      renderGalleryTab();
+      BubbleAudio.pop(0.96);
+      showRetroToast("展示球已回到整齊排列");
+      setStatusBar("展示球已停止亂動並回到整齊網格排列");
+    }
+
+    function drawRandomArtworkFromPool() {
+      if (state.isDrawingLottery) return;
+      const items = state.galleryViewList && state.galleryViewList.length > 0
+        ? state.galleryViewList
+        : getCurrentGalleryItems();
+      if (!items || items.length === 0) {
+        showRetroToast("目前分類沒有可抽獎的作品");
+        return;
+      }
+
+      const scrambledBalls = scrambleGalleryPoolDom();
+      const grid = document.getElementById("gallery-crt-grid");
+      const balls = scrambledBalls && scrambledBalls.length > 0
+        ? scrambledBalls
+        : (grid ? Array.from(grid.querySelectorAll(".toy-ball-item[data-open-lightbox]")) : []);
+
+      if (balls.length === 0) {
+        const pickedIdx = Math.floor(Math.random() * items.length);
+        state.drawnBallIndex = pickedIdx;
+        openArtworkLightbox(pickedIdx, 0);
+        return;
+      }
+
+      state.isDrawingLottery = true;
+      showRetroToast("打亂球池並抽球中");
+      setStatusBar("球池已打亂並自由亂動，正在隨機抽出一顆球");
+
+      let steps = 0;
+      const totalSteps = 12;
+      let activeBall = null;
+
+      const timer = setInterval(function rollStep() {
+        balls.forEach(function clearDrawn(b) { b.classList.remove("is-drawn"); });
+        const randNode = balls[Math.floor(Math.random() * balls.length)];
+        if (randNode) {
+          randNode.classList.add("is-drawn");
+          activeBall = randNode;
+        }
+        BubbleAudio.pop(0.95 + (steps % 4) * 0.12);
+        steps += 1;
+
+        if (steps >= totalSteps) {
+          clearInterval(timer);
+          state.isDrawingLottery = false;
+          const winnerNode = activeBall || balls[Math.floor(Math.random() * balls.length)];
+          const dataIdx = winnerNode ? Number(winnerNode.dataset.openLightbox) : 0;
+          const winnerIdx = !Number.isNaN(dataIdx) ? dataIdx : 0;
+          const winnerWork = items[winnerIdx] || items[0];
+
+          state.drawnBallIndex = winnerIdx;
+          showRetroToast("抽中作品：" + (winnerWork.title || "球池作品"));
+          setStatusBar("打亂後抽中" + (winnerWork.title || "球池作品") + "，開啟大圖燈箱");
+          openArtworkLightbox(winnerIdx, 0);
+        }
+      }, 80);
     }
 
     function updateAvatarMonitor() {
@@ -1652,15 +2035,6 @@
       const idx = ((state.avatarChannelIdx % poolLen) + poolLen) % poolLen;
       bindImageWithFallback(avatarImg, urls[idx] || "", buildAvatarFallbackSvg(idx));
       if (chText) chText.textContent = "AVATAR · CH-0" + (idx + 1);
-    }
-
-    function getCurrentGalleryItems() {
-      if (!Array.isArray(PREVIEW_DATA.gallery)) return [];
-      return state.galleryFilter === "ALL"
-        ? PREVIEW_DATA.gallery
-        : PREVIEW_DATA.gallery.filter(function matchCategory(work) {
-            return work && work.category === state.galleryFilter;
-          });
     }
 
     function buildCompatibleEmbedNode(videoItem) {
@@ -1840,6 +2214,11 @@
       if (burstBtn) burstBtn.addEventListener("click", function () { BallPit.tossBurst(5); });
       if (resetBtn) resetBtn.addEventListener("click", function () { BallPit.resetPool(); });
 
+      const alignBtn = document.getElementById("btn-align-pool");
+      const drawBtn = document.getElementById("btn-draw-ball");
+      if (alignBtn) alignBtn.addEventListener("click", function () { alignGalleryPool(); });
+      if (drawBtn) drawBtn.addEventListener("click", function () { drawRandomArtworkFromPool(); });
+
       const ballpitCanvas = document.getElementById("window-ballpit");
       if (ballpitCanvas) {
         ballpitCanvas.addEventListener("click", function (ev) {
@@ -1875,6 +2254,7 @@
           const chip = ev.target.closest("[data-filter]");
           if (!chip || !chip.dataset.filter) return;
           state.galleryFilter = chip.dataset.filter;
+          state.drawnBallIndex = -1;
           filterGroup.querySelectorAll(".filter-chip").forEach(function (node) {
             node.classList.toggle("is-active", node.dataset.filter === state.galleryFilter);
           });
@@ -1885,23 +2265,6 @@
       }
 
       document.addEventListener("click", function (ev) {
-        const cycleBtn = ev.target.closest("[data-cycle-work]");
-        if (cycleBtn && cycleBtn.dataset.cycleWork) {
-          const workId = cycleBtn.dataset.cycleWork;
-          const dir = Number(cycleBtn.dataset.cycleDir) || 1;
-          const targetWork = PREVIEW_DATA.gallery.find(function matchId(w) { return w.id === workId; });
-          const imgs = getWorkImages(targetWork);
-          if (targetWork && imgs.length > 0) {
-            const currentSub = state.cardImageIndices[workId] || 0;
-            const nextSub = ((currentSub + dir) % imgs.length + imgs.length) % imgs.length;
-            state.cardImageIndices[workId] = nextSub;
-            renderGalleryTab();
-            BubbleAudio.pop(1.02 + nextSub * 0.08);
-            setStatusBar(targetWork.title + " 已切換至第 " + (nextSub + 1) + " / " + imgs.length + " 張圖片");
-          }
-          return;
-        }
-
         const subPickBtn = ev.target.closest("[data-lightbox-sub]");
         if (subPickBtn && typeof subPickBtn.dataset.lightboxSub !== "undefined") {
           const sIdx = Number(subPickBtn.dataset.lightboxSub);
