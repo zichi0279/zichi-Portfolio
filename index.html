@@ -55,9 +55,10 @@
 
     body {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: clamp(12px, 2.5vh, 26px) clamp(10px, 2vw, 20px);
+      padding: clamp(12px, 2.5vh, 26px) clamp(10px, 2vw, 20px) 44px;
     }
 
     .mono-font {
@@ -106,6 +107,25 @@
         linear-gradient(to bottom, var(--grid-white) 1px, transparent 1px);
       background-size: 32px 32px;
       box-shadow: inset 0 0 85px var(--blue-35);
+    }
+
+    .backdrop-copyright-text {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 10px;
+      z-index: 5;
+      margin: 0;
+      padding: 0 14px;
+      text-align: center;
+      pointer-events: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--coral);
+      text-shadow:
+        0 1px 2px var(--blue-95),
+        0 0 10px var(--blue-85);
     }
 
     /* ==========================================================================
@@ -164,6 +184,31 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    @media (max-width: 560px) {
+      .paint-titlebar {
+        flex-wrap: wrap;
+        padding: 6px;
+        gap: 6px;
+      }
+
+      .paint-title-left {
+        width: 100%;
+      }
+
+      .paint-title-text {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        line-height: 1.35;
+        font-size: 13px;
+      }
+
+      .paint-title-right {
+        width: 100%;
+        justify-content: flex-end;
+      }
     }
 
     .paint-title-right {
@@ -227,6 +272,21 @@
       background: linear-gradient(90deg, var(--blue-85), var(--teal-75));
       border-top: 1.5px solid var(--teal);
       border-bottom: 1.5px solid var(--coral);
+    }
+
+    @media (max-width: 560px) {
+      .paint-menubar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .paint-menu-tab {
+        width: 100%;
+        text-align: center;
+        padding: 7px 8px;
+        font-size: 11.5px;
+      }
     }
 
     .paint-menu-tab {
@@ -345,6 +405,25 @@
       .status-palette-box {
         display: inline-flex;
       }
+    }
+
+    .site-copyright-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 12px;
+      margin-top: 4px;
+      padding: 6px 12px;
+      background: linear-gradient(90deg, var(--blue-95), var(--teal-75), var(--blue-95));
+      border-top: 1.5px solid var(--coral);
+      border-left: 1.5px solid var(--coral);
+      border-right: 1.5px solid var(--blue);
+      border-bottom: 1.5px solid var(--blue);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--coral);
+      text-align: center;
     }
 
     .swatch-dot {
@@ -615,6 +694,13 @@
       overflow: hidden;
     }
 
+    @media (max-width: 600px) {
+      .ballpit-stage {
+        min-height: 380px;
+        padding: 12px;
+      }
+    }
+
     .ballpit-toy-grid {
       position: relative;
       z-index: 2;
@@ -625,10 +711,23 @@
       align-items: center;
     }
 
+    @media (max-width: 560px) {
+      .ballpit-toy-grid {
+        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+        gap: 12px;
+      }
+    }
+
     .ballpit-toy-grid.is-free-roaming {
       display: block;
       width: 100%;
       height: 540px;
+    }
+
+    @media (max-width: 600px) {
+      .ballpit-toy-grid.is-free-roaming {
+        height: 430px;
+      }
     }
 
     .ballpit-toy-grid.is-free-roaming .toy-ball-item {
@@ -655,6 +754,7 @@
       padding: 6px;
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
       border: 2px solid var(--coral);
       box-shadow:
         inset -8px -10px 18px var(--blue-85),
@@ -662,6 +762,14 @@
         0 10px 18px var(--blue-70);
       animation: ballFloatGentle var(--float-dur, 3.6s) ease-in-out var(--float-delay, 0s) infinite;
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    @media (max-width: 560px) {
+      .toy-ball-item {
+        width: 104px;
+        height: 104px;
+        padding: 5px;
+      }
     }
 
     .toy-ball-item:hover {
@@ -735,6 +843,19 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 11px;
+    }
+
+    @media (max-width: 560px) {
+      .crt-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .crt-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .crt-tv-unit {
@@ -906,6 +1027,17 @@
       border-radius: 6px;
     }
 
+    @media (max-width: 600px) {
+      .lightbox-stage {
+        min-height: 200px;
+        max-height: 62vh;
+      }
+
+      .lightbox-stage img {
+        max-height: 60vh;
+      }
+    }
+
     .lightbox-stage img {
       max-width: 100%;
       max-height: 74vh;
@@ -956,6 +1088,7 @@
     <div class="dream-mist-layer"></div>
     <div class="dream-white-grid"></div>
   </div>
+  <p class="backdrop-copyright-text mono-font" aria-label="版權聲明">© 2026 - 2027 之七Zichi · All Rights Reserved.</p>
 
   <div class="paint-window" id="paint-window">
     <header class="paint-titlebar">
@@ -1078,6 +1211,10 @@
 
           <div class="ballpit-stage interactive-card">
             <div id="gallery-crt-grid" class="ballpit-toy-grid"></div>
+          </div>
+
+          <div style="display:flex; justify-content:center; margin-top:16px;">
+            <button type="button" id="btn-scroll-top" class="retro-btn retro-btn--coral">回到頂部</button>
           </div>
         </section>
 
@@ -1693,17 +1830,20 @@
         this.stop();
         if (!gridEl || !ballNodes || ballNodes.length === 0) return;
 
-        const width = Math.max(gridEl.clientWidth || 760, 260);
-        const height = Math.max(gridEl.clientHeight || 540, 360);
+        const isMobile = window.innerWidth <= 600;
+        const defaultH = isMobile ? 430 : 540;
+        const minH = isMobile ? 320 : 360;
+        const width = Math.max(gridEl.clientWidth || 760, 240);
+        const height = Math.max(gridEl.clientHeight || defaultH, minH);
 
         this.bodies = ballNodes.map(function createBody(el) {
-          const size = Math.max(el.offsetWidth || 132, 100);
+          const size = Math.max(el.offsetWidth || (isMobile ? 104 : 132), 84);
           const maxX = Math.max(4, width - size - 4);
           const maxY = Math.max(4, height - size - 4);
           const x = Math.random() * maxX;
           const y = Math.random() * maxY;
           const angle = Math.random() * Math.PI * 2;
-          const speed = 1.2 + Math.random() * 1.5;
+          const speed = (isMobile ? 0.95 : 1.2) + Math.random() * (isMobile ? 1.15 : 1.5);
           const vx = Math.cos(angle) * speed;
           const vy = Math.sin(angle) * speed;
           const rot = (Math.random() - 0.5) * 16;
@@ -1714,17 +1854,22 @@
         });
 
         const step = function tickRoam() {
-          const curW = Math.max(gridEl.clientWidth || 760, 260);
-          const curH = Math.max(gridEl.clientHeight || 540, 360);
+          const curMobile = window.innerWidth <= 600;
+          const curDefaultH = curMobile ? 430 : 540;
+          const curMinH = curMobile ? 320 : 360;
+          const curW = Math.max(gridEl.clientWidth || 760, 240);
+          const curH = Math.max(gridEl.clientHeight || curDefaultH, curMinH);
 
           for (let i = 0; i < GalleryRoamPhysics.bodies.length; i += 1) {
             const b = GalleryRoamPhysics.bodies[i];
+            const bSize = Math.max(b.el.offsetWidth || b.size, 84);
+            b.size = bSize;
             b.x += b.vx;
             b.y += b.vy;
             b.rot += b.vRot;
 
-            const limitX = Math.max(0, curW - b.size);
-            const limitY = Math.max(0, curH - b.size);
+            const limitX = Math.max(0, curW - bSize);
+            const limitY = Math.max(0, curH - bSize);
 
             if (b.x <= 0) {
               b.x = 0;
@@ -2257,6 +2402,20 @@
       const drawBtn = document.getElementById("btn-draw-ball");
       if (alignBtn) alignBtn.addEventListener("click", function () { alignGalleryPool(); });
       if (drawBtn) drawBtn.addEventListener("click", function () { drawRandomArtworkFromPool(); });
+
+      const scrollTopBtn = document.getElementById("btn-scroll-top");
+      if (scrollTopBtn) {
+        scrollTopBtn.addEventListener("click", function () {
+          const paintWindow = document.getElementById("paint-window");
+          if (paintWindow && typeof paintWindow.scrollIntoView === "function") {
+            paintWindow.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+          BubbleAudio.pop(1.08);
+          setStatusBar("已回到頂部");
+        });
+      }
 
       const ballpitCanvas = document.getElementById("window-ballpit");
       if (ballpitCanvas) {
