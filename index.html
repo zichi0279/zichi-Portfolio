@@ -1048,6 +1048,7 @@
               <button type="button" data-filter="AVATAR" class="filter-chip">頭像</button>
               <button type="button" data-filter="ILLUSTRATION" class="filter-chip">正比插圖</button>
               <button type="button" data-filter="CHIBI" class="filter-chip">Q版</button>
+              <button type="button" data-filter="COMICS" class="filter-chip">漫畫</button>
               <button type="button" data-filter="STICKERS" class="filter-chip">表情貼</button>
               <button type="button" data-filter="SURPRISE_PACK" class="filter-chip">驚喜包</button>
             </div>
@@ -1075,8 +1076,6 @@
               <p class="eyebrow-tag mono-font">CRT CINEMA REEL &amp; SHORTS SHOWCASE</p>
               <h2 class="heading-main">影院 / MOVIES</h2>
             </div>
-
-            <div id="movie-channel-pills" class="pill-filter-group" role="group" aria-label="頻道切換"></div>
           </div>
 
           <div class="crt-tv-unit interactive-card" style="margin-bottom:16px;">
@@ -1215,6 +1214,31 @@
         { id: "chibi-08", category: "CHIBI", categoryLabel: "Q版", title: "Q版 08", imageUrl: "https://i.imgur.com/wJbQ8gc.jpg", accent: "#00AA90" },
         { id: "chibi-09", category: "CHIBI", categoryLabel: "Q版", title: "Q版 09", imageUrl: "https://i.imgur.com/wtCYI1s.jpg", accent: "#005CAF" },
         { id: "chibi-10", category: "CHIBI", categoryLabel: "Q版", title: "Q版 10", imageUrl: "https://i.imgur.com/QIhA1AB.jpg", accent: "#FB9966" },
+        {
+          id: "comic-01",
+          category: "COMICS",
+          categoryLabel: "漫畫",
+          title: "漫畫 01（第一組 · 3P）",
+          description: "球池漫畫第一組收錄（共 3 頁），開啟大圖燈箱後可使用「圖 1 / 圖 2 / 圖 3」或左右鍵翻頁檢視。",
+          imageUrl: [
+            "https://i.imgur.com/JnDrzlV.jpg",
+            "https://i.imgur.com/KaACWfv.jpg",
+            "https://i.imgur.com/YCsqkkb.jpg"
+          ],
+          accent: "#FB9966"
+        },
+        {
+          id: "comic-02",
+          category: "COMICS",
+          categoryLabel: "漫畫",
+          title: "漫畫 02（第二組 · 2P）",
+          description: "球池漫畫第二組收錄（共 2 頁），開啟大圖燈箱後可使用「圖 1 / 圖 2」或左右鍵翻頁檢視。",
+          imageUrl: [
+            "https://i.imgur.com/0jwNvDh.jpg",
+            "https://i.imgur.com/ZuNmHiP.jpg"
+          ],
+          accent: "#00AA90"
+        },
         { id: "avatar-01", category: "AVATAR", categoryLabel: "頭像", title: "頭像 01", imageUrl: "https://i.imgur.com/K6FBrpe.jpg", accent: "#FB9966" },
         { id: "sticker-01", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 01", imageUrl: "https://i.imgur.com/jyKaVpH.jpg", accent: "#FB9966" },
         { id: "sticker-02", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 02", imageUrl: "https://i.imgur.com/Qr6LSIV.jpg", accent: "#00AA90" },
@@ -1298,6 +1322,7 @@
       AVATAR: "頭像",
       ILLUSTRATION: "正比插圖",
       CHIBI: "Q版",
+      COMICS: "漫畫",
       STICKERS: "表情貼",
       SURPRISE_PACK: "驚喜包"
     };
