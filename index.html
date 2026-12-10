@@ -638,6 +638,15 @@
       animation: none;
     }
 
+    @keyframes ballFloatGentle {
+      0%, 100% {
+        transform: translate3d(0, 0px, 0) rotate(-1.2deg);
+      }
+      50% {
+        transform: translate3d(0, -8px, 0) rotate(1.4deg);
+      }
+    }
+
     .toy-ball-item {
       position: relative;
       width: 132px;
@@ -651,10 +660,13 @@
         inset -8px -10px 18px var(--blue-85),
         inset 6px 8px 14px var(--coral-75),
         0 10px 18px var(--blue-70);
+      animation: ballFloatGentle var(--float-dur, 3.6s) ease-in-out var(--float-delay, 0s) infinite;
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .toy-ball-item:hover {
+      animation-play-state: paused;
+      transform: translate3d(0, -6px, 0) scale(1.04);
       border-color: var(--teal);
       box-shadow:
         inset -8px -10px 18px var(--blue-85),
@@ -1931,13 +1943,15 @@
         const fallbackSvg = buildCrtArtworkFallbackSvg(work.title || badgeText, badgeText, work.accent);
         const isDrawnCls = idx === state.drawnBallIndex ? " is-drawn" : "";
         const grad = SPHERE_GRADIENTS[idx % SPHERE_GRADIENTS.length];
+        const floatDur = (3.1 + (idx % 5) * 0.35).toFixed(2) + "s";
+        const floatDelay = (-((idx * 0.47) % 3.2)).toFixed(2) + "s";
 
         return (
           "<div id='gallery-ball-" + escapeAttr(work.id || String(idx)) + "' " +
             "data-open-lightbox='" + idx + "' " +
             "title='" + escapeAttr((work.title || badgeText) + " - 點擊看大圖") + "' " +
             "class='toy-ball-item" + isDrawnCls + "' " +
-            "style='background:" + grad + ";'>" +
+            "style='background:" + grad + "; --float-dur:" + floatDur + "; --float-delay:" + floatDelay + ";'>" +
             "<div class='toy-ball-inner'>" +
               "<img src='" + escapeAttr(fallbackSvg) + "' alt='" + escapeAttr(work.title || badgeText) + "' />" +
               "<div class='toy-ball-gloss'></div>" +
