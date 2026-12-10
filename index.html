@@ -101,7 +101,7 @@
     .paint-window {
       position: relative;
       z-index: 10;
-      width: min(1040px, 100%);
+      width: min(1240px, 100%);
       background: linear-gradient(155deg, var(--blue-85) 0%, var(--teal-75) 100%);
       border-top: 2.5px solid var(--coral);
       border-left: 2.5px solid var(--coral);
@@ -490,43 +490,6 @@
       color: var(--coral);
     }
 
-    .hobby-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 12px;
-    }
-
-    .hobby-tag {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--coral-20);
-      color: var(--coral);
-      border: 1px solid var(--coral);
-    }
-
-    .contact-3col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    @media (min-width: 720px) {
-      .contact-3col {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .contact-box {
-      padding: 12px 14px;
-      border-radius: 9px;
-      background: var(--blue-70);
-      border: 1px solid var(--teal);
-    }
-
     /* 球池小電視卡片 */
     .section-top-bar {
       display: flex;
@@ -695,8 +658,8 @@
     }
 
     .lightbox-window {
-      width: min(860px, 100%);
-      max-height: 92vh;
+      width: min(1060px, 100%);
+      max-height: 94vh;
       display: flex;
       flex-direction: column;
       background: linear-gradient(155deg, var(--blue-95) 0%, var(--teal-75) 100%);
@@ -717,8 +680,8 @@
     .lightbox-stage {
       position: relative;
       margin-top: 6px;
-      min-height: 220px;
-      max-height: 66vh;
+      min-height: 280px;
+      max-height: 76vh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -730,7 +693,7 @@
 
     .lightbox-stage img {
       max-width: 100%;
-      max-height: 64vh;
+      max-height: 74vh;
       object-fit: contain;
       display: block;
     }
@@ -835,16 +798,9 @@
                   <span class="status-pill mono-font">BALLPIT PREVIEW</span>
                 </div>
 
-                <p style="margin:12px 0 0; font-size:13.5px; line-height:1.8;">
-                  歡迎來到「志強的第一個家⋮作品集中池⋮」網站預覽！你可以切換上方分頁查看「球池 / BALLPIT」各分類作品卡片、點擊任一作品放大檢視並在內頁切換上一張／下一張，或前往「連結 / LINKS」一鍵複製聯絡資訊。
+                <p style="margin:14px 0 0; font-size:clamp(16px, 1.55vw, 19.5px); font-weight:600; line-height:1.95; letter-spacing:0.03em; color:var(--coral);">
+                  我是之七，也可以叫我志強。目前正在朝著全職繪師努力，這邊是我的作品集中地，有各種插圖、Q版、影片剪輯......等等，歡迎看看之七的作品，有喜作品風格都歡迎聯繫委託之七！
                 </p>
-
-                <div class="hobby-list">
-                  <span class="hobby-tag">#叫我之七或志強就好</span>
-                  <span class="hobby-tag">#正比插圖與Q版</span>
-                  <span class="hobby-tag">#表情貼與驚喜包</span>
-                  <span class="hobby-tag">#大球池 BALLPIT</span>
-                </div>
 
                 <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
                   <button type="button" data-jump-tab="gallery" class="retro-btn retro-btn--coral">前往球池 / BALLPIT →</button>
@@ -859,20 +815,7 @@
           <div class="retro-card interactive-card">
             <p class="eyebrow-tag mono-font">CONTACT INFO</p>
             <h3 style="margin:0; font-size:15.5px; font-weight:800; color:var(--coral);">聯繫方式</h3>
-            <div class="contact-3col">
-              <div class="contact-box">
-                <h4 style="margin:0 0 4px; font-size:13px; color:var(--coral);">DISCORD 球池聯絡</h4>
-                <p style="margin:0; font-size:12px; color:var(--teal);">chihchiang#0707｜委託洽詢與揪團交流</p>
-              </div>
-              <div class="contact-box">
-                <h4 style="margin:0 0 4px; font-size:13px; color:var(--coral);">EMAIL 電子信箱</h4>
-                <p style="margin:0; font-size:12px; color:var(--teal);">chihchiang.ballpit@example.com｜合作邀約</p>
-              </div>
-              <div class="contact-box">
-                <h4 style="margin:0 0 4px; font-size:13px; color:var(--coral);">X / TWITTER 社群</h4>
-                <p style="margin:0; font-size:12px; color:var(--teal);">@chihchiang_ballpit｜最新作品與球池動態</p>
-              </div>
-            </div>
+            <div id="about-copy-grid" class="copy-grid"></div>
           </div>
         </section>
 
@@ -886,6 +829,7 @@
 
             <div id="gallery-filters" class="pill-filter-group" role="group" aria-label="球池分類篩選">
               <button type="button" data-filter="ALL" class="filter-chip is-active">全部 ALL</button>
+              <button type="button" data-filter="VTUBER" class="filter-chip">V皮集中</button>
               <button type="button" data-filter="AVATAR" class="filter-chip">頭像</button>
               <button type="button" data-filter="ILLUSTRATION" class="filter-chip">正比插圖</button>
               <button type="button" data-filter="CHIBI" class="filter-chip">Q版</button>
@@ -987,6 +931,10 @@
         <div class="crt-scanline-overlay"></div>
       </div>
 
+      <div id="lightbox-description-box" style="display:none; margin-top:6px; padding:8px 10px; border-radius:6px; background:var(--blue-85); border:1px solid var(--coral); font-size:12px; line-height:1.65; color:var(--coral);"></div>
+
+      <div id="lightbox-subimages-bar" style="display:none; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px; padding:6px 8px; border-radius:6px; background:var(--blue-95); border:1px solid var(--teal);"></div>
+
       <div class="lightbox-footer">
         <div style="display:flex; align-items:center; gap:8px;">
           <span id="lightbox-cat-label" class="status-pill mono-font">正比插圖</span>
@@ -1005,6 +953,20 @@
   <script>
     const PREVIEW_DATA = {
       gallery: [
+        {
+          id: "vtuber-yuzuki",
+          category: "VTUBER",
+          categoryLabel: "V皮集中",
+          title: "雪月Yuzuki【個人勢】",
+          description: "雪月Yuzuki【個人勢】V皮集中收錄，負責項目為V皮繪製拆建、三視圖繪製排版、初配信圖排版，支援在卡片與大圖燈箱內切換多張展示圖片。",
+          imageUrl: [
+            "https://imgur.com/6K2hVwR",
+            "https://imgur.com/8Kd7PKF",
+            "https://imgur.com/nJY4BZd",
+            "https://imgur.com/obkQEBG"
+          ],
+          accent: "#FB9966"
+        },
         { id: "illust-01", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 01", imageUrl: "https://imgur.com/J6zC15q", accent: "#FB9966" },
         { id: "illust-02", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 02", imageUrl: "https://imgur.com/Q2v9zmv", accent: "#00AA90" },
         { id: "illust-03", category: "ILLUSTRATION", categoryLabel: "正比插圖", title: "正比插圖 03", imageUrl: "https://imgur.com/6EGbnjr", accent: "#005CAF" },
@@ -1014,40 +976,93 @@
         { id: "chibi-01", category: "CHIBI", categoryLabel: "Q版", title: "Q版 01", imageUrl: "https://imgur.com/VPnaV20", accent: "#FB9966" },
         { id: "chibi-02", category: "CHIBI", categoryLabel: "Q版", title: "Q版 02", imageUrl: "https://imgur.com/63b4ook", accent: "#00AA90" },
         { id: "chibi-03", category: "CHIBI", categoryLabel: "Q版", title: "Q版 03", imageUrl: "https://imgur.com/8UFb8t3", accent: "#005CAF" },
+        { id: "chibi-04", category: "CHIBI", categoryLabel: "Q版", title: "Q版 04", imageUrl: "https://imgur.com/X2ds50H", accent: "#FB9966" },
+        { id: "chibi-05", category: "CHIBI", categoryLabel: "Q版", title: "Q版 05", imageUrl: "https://imgur.com/HPi8ewg", accent: "#00AA90" },
+        { id: "chibi-06", category: "CHIBI", categoryLabel: "Q版", title: "Q版 06", imageUrl: "https://imgur.com/ExKoqUx", accent: "#005CAF" },
+        { id: "chibi-07", category: "CHIBI", categoryLabel: "Q版", title: "Q版 07", imageUrl: "https://imgur.com/IBg9XOK", accent: "#FB9966" },
+        { id: "chibi-08", category: "CHIBI", categoryLabel: "Q版", title: "Q版 08", imageUrl: "https://imgur.com/wJbQ8gc", accent: "#00AA90" },
+        { id: "chibi-09", category: "CHIBI", categoryLabel: "Q版", title: "Q版 09", imageUrl: "https://imgur.com/wtCYI1s", accent: "#005CAF" },
         { id: "chibi-10", category: "CHIBI", categoryLabel: "Q版", title: "Q版 10", imageUrl: "https://imgur.com/QIhA1AB", accent: "#FB9966" },
         { id: "avatar-01", category: "AVATAR", categoryLabel: "頭像", title: "頭像 01", imageUrl: "https://imgur.com/K6FBrpe", accent: "#FB9966" },
         { id: "sticker-01", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 01", imageUrl: "https://imgur.com/jyKaVpH", accent: "#FB9966" },
-        { id: "sticker-04", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 04", imageUrl: "https://imgur.com/HnzH08T", accent: "#00AA90" },
-        { id: "sticker-13", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 13", imageUrl: "https://imgur.com/phKGrOQ", accent: "#005CAF" },
+        { id: "sticker-02", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 02", imageUrl: "https://imgur.com/Qr6LSIV", accent: "#00AA90" },
+        { id: "sticker-03", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 03", imageUrl: "https://imgur.com/wegEyAj", accent: "#005CAF" },
+        { id: "sticker-04", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 04", imageUrl: "https://imgur.com/HnzH08T", accent: "#FB9966" },
+        { id: "sticker-05", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 05", imageUrl: "https://imgur.com/pqJAH1W", accent: "#00AA90" },
+        { id: "sticker-06", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 06", imageUrl: "https://imgur.com/2kzgL4n", accent: "#005CAF" },
+        { id: "sticker-07", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 07", imageUrl: "https://imgur.com/vRg4vn7", accent: "#FB9966" },
+        { id: "sticker-08", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 08", imageUrl: "https://imgur.com/3W9VzyD", accent: "#00AA90" },
+        { id: "sticker-09", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 09", imageUrl: "https://imgur.com/0lTEEMH", accent: "#005CAF" },
+        { id: "sticker-10", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 10", imageUrl: "https://imgur.com/MgsP29R", accent: "#FB9966" },
+        { id: "sticker-11", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 11", imageUrl: "https://imgur.com/M0yqBon", accent: "#00AA90" },
+        { id: "sticker-12", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 12", imageUrl: "https://imgur.com/X2HoK1c", accent: "#005CAF" },
+        { id: "sticker-13", category: "STICKERS", categoryLabel: "表情貼", title: "表情貼 13", imageUrl: "https://imgur.com/phKGrOQ", accent: "#FB9966" },
         { id: "surprise-01", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 01", imageUrl: "https://imgur.com/TJYmZh6", accent: "#FB9966" },
         { id: "surprise-02", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 02", imageUrl: "https://imgur.com/Y0gHXyy", accent: "#00AA90" },
+        { id: "surprise-03", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 03", imageUrl: "https://imgur.com/3SGIsMW", accent: "#005CAF" },
+        { id: "surprise-04", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 04", imageUrl: "https://imgur.com/FKb3vRi", accent: "#FB9966" },
+        { id: "surprise-05", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 05", imageUrl: "https://imgur.com/6agDACD", accent: "#00AA90" },
         { id: "surprise-06", category: "SURPRISE_PACK", categoryLabel: "驚喜包", title: "驚喜包 06", imageUrl: "https://imgur.com/XEYPHoi", accent: "#005CAF" }
       ],
+      avatars: [
+        "https://imgur.com/VPnaV20",
+        "https://imgur.com/K6FBrpe"
+      ],
       videos: [
-        { id: "reel-01", youtubeId: "hyzdmoD2zoU", duration: "0:39", title: "說要當好人的雪主播，竟然公然敲詐!?", description: "頻道：雪月Yuzuki ch. 【】個人勢【】｜點擊小電視螢幕即可啟動內嵌播放。" },
-        { id: "reel-02", youtubeId: "QpQB1hZAziA", duration: "0:34", title: "主播台語說得很好，下次別說了", description: "頻道：雪月Yuzuki ch. 【】個人勢【】｜支援直接於影院小電視螢幕內播放。" },
-        { id: "reel-03", youtubeId: "5Ke-hWQEcTo", duration: "0:34", title: "食物法庭開庭啦!雪法官對原告芋頭提出的判決是?", description: "頻道：雪月Yuzuki ch. 【】個人勢【】｜自由切換頻道觀賞不同精華片段。" },
-        { id: "reel-04", youtubeId: "Pf77YtW7ydE", duration: "0:34", title: "主播居然在觀眾面前叫特殊服務!?", description: "頻道：雪月Yuzuki ch. 【】個人勢【】｜點擊下方按鈕或頻道卡片即可切換播放。" },
-        { id: "reel-05", youtubeId: "ikWIg7dIyk0", duration: "0:45", title: "面對瘋狂粉絲追求 雪主播決定!?", description: "頻道：雪月Yuzuki ch. 【】個人勢【】｜收錄於 CH-05 影院頻道展示。" }
+        {
+          id: "reel-01",
+          youtubeId: "hyzdmoD2zoU",
+          duration: "0:39",
+          title: "說要當好人的雪主播，竟然公然敲詐!?",
+          description: "頻道：雪月Yuzuki ch. 【】個人勢【】｜點擊小電視螢幕即可啟動內嵌播放。"
+        },
+        {
+          id: "reel-02",
+          youtubeId: "QpQB1hZAziA",
+          duration: "0:34",
+          title: "主播台語說得很好，下次別說了",
+          description: "頻道：雪月Yuzuki ch. 【】個人勢【】｜支援直接於影院小電視螢幕內播放。"
+        },
+        {
+          id: "reel-03",
+          youtubeId: "5Ke-hWQEcTo",
+          duration: "0:34",
+          title: "食物法庭開庭啦!雪法官對原告芋頭提出的判決是?",
+          description: "頻道：雪月Yuzuki ch. 【】個人勢【】｜自由切換頻道觀賞不同精華片段。"
+        },
+        {
+          id: "reel-04",
+          youtubeId: "Pf77YtW7ydE",
+          duration: "0:34",
+          title: "主播居然在觀眾面前叫特殊服務!?",
+          description: "頻道：雪月Yuzuki ch. 【】個人勢【】｜點擊下方按鈕或頻道卡片即可切換播放。"
+        },
+        {
+          id: "reel-05",
+          youtubeId: "ikWIg7dIyk0",
+          duration: "0:45",
+          title: "面對瘋狂粉絲追求 雪主播決定!?",
+          description: "頻道：雪月Yuzuki ch. 【】個人勢【】｜收錄於 CH-05 影院頻道展示。"
+        }
       ],
       links: [
-        { name: "X / Twitter (主帳)", handle: "@chihchiang_ballpit", url: "https://x.com", accent: "#FB9966" },
-        { name: "X / Twitter · 雪月", handle: "@Yuzuki_O1O9", url: "https://x.com/Yuzuki_O1O9", accent: "#00AA90" },
-        { name: "X / Twitter · 希珞", handle: "@c1uopng", url: "https://x.com/c1uopng", accent: "#005CAF" },
-        { name: "Pixiv 作品集", handle: "pixiv.net · 之七 / 志強", url: "https://www.pixiv.net", accent: "#FB9966" },
-        { name: "Twitch 遊戲實況", handle: "twitch.tv/chihchiang", url: "https://www.twitch.tv", accent: "#00AA90" },
-        { name: "Discord 球池聯絡", handle: "chihchiang#0707", url: "https://discord.com", accent: "#005CAF" }
+        { name: "X / Twitter", handle: "@zichi_27", url: "https://x.com/zichi_27", accent: "#FB9966" },
+        { name: "Discord 伺服器", handle: "胡媽媽蠑園入園", url: "https://discord.gg/8G6rqNyCG6", accent: "#00AA90" },
+        { name: "Discord 聯絡", handle: "委託事務聯絡 之七", url: "https://discordapp.com/users/446911242758782976", accent: "#005CAF" },
+        { name: "Twitch", handle: "之七在這裡雜耍", url: "https://www.twitch.tv/zichi0227", accent: "#FB9966" },
+        { name: "委託網站", handle: "胡志強的大球池", url: "https://zichi0279.github.io/zichi-commission/#/", accent: "#00AA90" },
+        { name: "Facebook", handle: "聯絡地二號", url: "https://www.facebook.com/zichi2227/", accent: "#005CAF" }
       ],
       copyContacts: [
-        { label: "DISCORD ID", value: "chihchiang#0707", btnClass: "retro-btn--coral" },
-        { label: "EMAIL 信箱", value: "chihchiang.ballpit@example.com", btnClass: "retro-btn--teal" },
-        { label: "X / TWITTER HANDLE", value: "@chihchiang_ballpit", btnClass: "retro-btn--blue" },
-        { label: "NICKNAME 暱稱", value: "之七 / 志強 (胡志強的大球池)", btnClass: "retro-btn--coral" }
+        { label: "DISCORD 聯絡 ID", value: "zi7", btnClass: "retro-btn--coral" },
+        { label: "X / TWITTER HANDLE", value: "@zichi_27", btnClass: "retro-btn--teal" },
+        { label: "電子信箱 聯絡", value: "zichi0279@gmail.com", btnClass: "retro-btn--blue" }
       ]
     };
 
-    const CATEGORY_LABELS = {
+    const GALLERY_CATEGORY_LABELS = {
       ALL: "全部 ALL",
+      VTUBER: "V皮集中",
       AVATAR: "頭像",
       ILLUSTRATION: "正比插圖",
       CHIBI: "Q版",
@@ -1055,13 +1070,31 @@
       SURPRISE_PACK: "驚喜包"
     };
 
+    const SPHERE_GRADIENTS = [
+      "radial-gradient(circle at 30% 28%, #FB9966 0%, #00AA90 66%, #005CAF 100%)",
+      "radial-gradient(circle at 30% 28%, #00AA90 0%, #FB9966 66%, #005CAF 100%)",
+      "radial-gradient(circle at 30% 28%, #00AA90 0%, #005CAF 68%, #FB9966 100%)"
+    ];
+
+    const INITIAL_SPHERES = [
+      { xRatio: 0.06, yRatio: 0.14, size: 46, vx: 1.25, vy: 1.05, gIdx: 0 },
+      { xRatio: 0.86, yRatio: 0.18, size: 52, vx: -1.20, vy: 1.15, gIdx: 1 },
+      { xRatio: 0.10, yRatio: 0.74, size: 42, vx: 1.15, vy: -1.25, gIdx: 2 },
+      { xRatio: 0.84, yRatio: 0.72, size: 48, vx: -1.30, vy: -1.00, gIdx: 0 },
+      { xRatio: 0.48, yRatio: 0.10, size: 38, vx: 0.95, vy: 1.30, gIdx: 1 },
+      { xRatio: 0.52, yRatio: 0.80, size: 40, vx: -1.05, vy: -1.15, gIdx: 2 }
+    ];
+
     const state = {
-      filter: "ALL",
-      viewList: [],
-      lightboxIdx: -1,
-      avatarIdx: 0,
-      movieIdx: 0,
-      toastTimer: null
+      activeTab: "about",
+      avatarChannelIdx: 0,
+      galleryFilter: "ALL",
+      galleryViewList: [],
+      cardImageIndices: {},
+      lightboxIndex: -1,
+      lightboxSubIndex: 0,
+      movieChannelIdx: 0,
+      toastTimeout: null
     };
 
     function escapeHtml(str) {
@@ -1076,267 +1109,546 @@
       return escapeHtml(str).replace(/'/g, "&#39;");
     }
 
-    function setStatus(msg) {
-      const el = document.getElementById("paint-status-msg");
-      if (el) el.textContent = msg;
+    function setStatusBar(msg) {
+      const statusEl = document.getElementById("paint-status-msg");
+      if (statusEl && typeof msg === "string" && msg.trim()) {
+        statusEl.textContent = msg;
+      }
     }
 
-    function showToast(msg) {
+    function showRetroToast(msg) {
       const toast = document.getElementById("retro-toast");
       if (!toast) return;
-      toast.textContent = msg;
+      toast.textContent = String(msg || "");
       toast.classList.add("is-visible");
-      if (state.toastTimer) clearTimeout(state.toastTimer);
-      state.toastTimer = setTimeout(function () {
+      if (state.toastTimeout) {
+        clearTimeout(state.toastTimeout);
+      }
+      state.toastTimeout = setTimeout(function hideToast() {
         toast.classList.remove("is-visible");
-      }, 2000);
+      }, 2200);
     }
 
-    function makeFallbackSvg(title, badge, accent) {
-      const allowed = ["#FB9966", "#00AA90", "#005CAF"];
-      const c1 = allowed.indexOf(String(accent || "").toUpperCase()) !== -1 ? String(accent).toUpperCase() : "#005CAF";
-      const safeT = String(title || "BALLPIT").replace(/[<>&"]/g, "");
-      const safeB = String(badge || "CRT").replace(/[<>&"]/g, "");
+    function buildAvatarFallbackSvg(variantIdx) {
+      const isAlt = Number(variantIdx) % 2 === 1;
+      const bgTop = isAlt ? "#00AA90" : "#005CAF";
+      const bgBot = isAlt ? "#FB9966" : "#00AA90";
+      const faceFill = isAlt ? "#005CAF" : "#FB9966";
+      const eyeFill = isAlt ? "#FB9966" : "#005CAF";
+      const label = isAlt ? "CH-02 AVATAR" : "CHIBI 01";
+
       const svg = [
-        "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'>",
-        "<rect width='800' height='500' fill='" + c1 + "'/>",
-        "<rect x='110' y='140' width='580' height='220' rx='18' fill='#005CAF' fill-opacity='0.85' stroke='#FB9966' stroke-width='3'/>",
-        "<text x='400' y='215' text-anchor='middle' fill='#00AA90' font-family='monospace' font-size='22' font-weight='bold'>" + safeB + "</text>",
-        "<text x='400' y='275' text-anchor='middle' fill='#FB9966' font-family='sans-serif' font-size='28' font-weight='bold'>" + safeT + "</text>",
+        "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'>",
+        "<defs><linearGradient id='avG' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='" + bgTop + "'/><stop offset='100%' stop-color='" + bgBot + "'/></linearGradient></defs>",
+        "<rect width='400' height='400' fill='url(#avG)'/>",
+        "<circle cx='200' cy='205' r='88' fill='" + faceFill + "' stroke='#00AA90' stroke-width='5'/>",
+        "<circle cx='168' cy='194' r='11' fill='" + eyeFill + "'/><circle cx='232' cy='194' r='11' fill='" + eyeFill + "'/>",
+        "<path d='M174 232 Q200 254 226 232' fill='none' stroke='" + eyeFill + "' stroke-width='6' stroke-linecap='round'/>",
+        "<rect x='95' y='324' width='210' height='32' rx='8' fill='#005CAF' stroke='#FB9966' stroke-width='2'/>",
+        "<text x='200' y='345' text-anchor='middle' fill='#FB9966' font-family='monospace' font-size='14' font-weight='bold'>" + label + "</text>",
         "</svg>"
       ].join("");
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    function bindImg(imgEl, url, fallback) {
-      if (!imgEl) return;
-      const list = [];
-      const clean = String(url || "").trim();
-      if (clean) list.push(clean);
-      const m = clean.match(/^https?:\/\/(?:i\.)?imgur\.com\/([a-zA-Z0-9]+)(?:\.(jpg|jpeg|png|gif|webp))?$/i);
-      if (m) {
-        const id = m[1];
-        ["https://i.imgur.com/" + id + ".jpg", "https://i.imgur.com/" + id + ".png", "https://imgur.com/" + id].forEach(function (u) {
-          if (list.indexOf(u) === -1) list.push(u);
-        });
-      }
-      let i = 0;
-      function next() {
-        if (i < list.length) {
-          imgEl.onerror = next;
-          imgEl.src = list[i++];
-        } else {
-          imgEl.onerror = null;
-          imgEl.src = fallback;
-        }
-      }
-      next();
+    function buildCrtArtworkFallbackSvg(title, badgeText, accentHex) {
+      const safeTitle = String(title || "BALLPIT").replace(/[<>&"]/g, "");
+      const safeBadge = String(badgeText || "CRT").replace(/[<>&"]/g, "");
+      const allowed = ["#FB9966", "#00AA90", "#005CAF"];
+      const primary = allowed.indexOf(String(accentHex || "").toUpperCase()) !== -1
+        ? String(accentHex).toUpperCase()
+        : "#005CAF";
+
+      const svg = [
+        "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'>",
+        "<defs><linearGradient id='tvG' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='" + primary + "'/><stop offset='100%' stop-color='#005CAF'/></linearGradient></defs>",
+        "<rect width='800' height='500' fill='url(#tvG)'/>",
+        "<g stroke='#FFFFFF' stroke-opacity='0.22' stroke-width='1.5'>",
+        "<line x1='0' y1='125' x2='800' y2='125'/><line x1='0' y1='250' x2='800' y2='250'/><line x1='0' y1='375' x2='800' y2='375'/>",
+        "<line x1='200' y1='0' x2='200' y2='500'/><line x1='400' y1='0' x2='400' y2='500'/><line x1='600' y1='0' x2='600' y2='500'/>",
+        "</g>",
+        "<rect x='110' y='150' width='580' height='200' rx='18' fill='#005CAF' fill-opacity='0.84' stroke='#FB9966' stroke-width='3'/>",
+        "<text x='400' y='215' text-anchor='middle' fill='#00AA90' font-family='monospace' font-size='22' font-weight='bold'>" + safeBadge + "</text>",
+        "<text x='400' y='275' text-anchor='middle' fill='#FB9966' font-family='sans-serif' font-size='28' font-weight='bold'>" + safeTitle + "</text>",
+        "</svg>"
+      ].join("");
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    const BallPit = {
-      balls: [],
-      raf: null,
-      grads: [
-        "radial-gradient(circle at 30% 28%, #FB9966 0%, #00AA90 66%, #005CAF 100%)",
-        "radial-gradient(circle at 30% 28%, #00AA90 0%, #FB9966 66%, #005CAF 100%)",
-        "radial-gradient(circle at 30% 28%, #00AA90 0%, #005CAF 68%, #FB9966 100%)"
-      ],
-      init() {
-        const pit = document.getElementById("window-ballpit");
-        if (!pit) return;
-        pit.innerHTML = "";
-        this.balls = [];
-        const w = Math.max(pit.clientWidth || 860, 260);
-        const h = Math.max(pit.clientHeight || 460, 240);
-        const seeds = [
-          [0.06, 0.14, 44, 1.2, 1.0, 0, false],
-          [0.86, 0.18, 50, -1.2, 1.1, 1, false],
-          [0.10, 0.74, 40, 1.1, -1.2, 2, false],
-          [0.84, 0.72, 46, -1.2, -1.0, 0, false],
-          [0.48, 0.12, 38, 0.9, 1.2, 1, false],
-          [0.52, 0.80, 42, -1.0, -1.1, 2, false]
-        ];
-        seeds.forEach(function (s) {
-          this.spawn(s[0] * w, s[1] * h, s[2], s[3], s[4], s[5], s[6]);
-        }, this);
-        this.syncCount();
-        this.loop();
-      },
-      spawn(x, y, size, vx, vy, gIdx, isExtra) {
-        const pit = document.getElementById("window-ballpit");
-        if (!pit) return;
-        if (this.balls.length >= 24) {
-          const old = this.balls.shift();
-          if (old && old.el && old.el.parentNode) old.el.parentNode.removeChild(old.el);
+    function expandImageSources(urlList) {
+      const rawList = Array.isArray(urlList) ? urlList : [urlList];
+      const expanded = [];
+      rawList.forEach(function processUrl(rawUrl) {
+        const clean = String(rawUrl || "").trim();
+        if (!clean || clean === "https://imgur.com/undefined") return;
+        if (expanded.indexOf(clean) === -1) expanded.push(clean);
+
+        const imgurMatch = clean.match(/^https?:\/\/(?:i\.)?imgur\.com\/([a-zA-Z0-9]+)(?:\.(jpg|jpeg|png|gif|webp))?$/i);
+        if (imgurMatch) {
+          const id = imgurMatch[1];
+          const variants = [
+            "https://i.imgur.com/" + id + ".jpg",
+            "https://i.imgur.com/" + id + ".png",
+            "https://i.imgur.com/" + id + ".gif",
+            "https://imgur.com/" + id
+          ];
+          variants.forEach(function addVariant(v) {
+            if (expanded.indexOf(v) === -1) expanded.push(v);
+          });
         }
-        const el = document.createElement("div");
-        el.className = "pit-sphere";
-        el.style.width = size + "px";
-        el.style.height = size + "px";
-        el.style.background = this.grads[gIdx % this.grads.length];
-        const b = { el: el, x: x, y: y, size: size, vx: vx, vy: vy, isExtra: Boolean(isExtra) };
-        el.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          b.vy = -Math.max(2.5, Math.abs(b.vy) + 1.6);
-          setStatus("彩球彈跳！目前共 " + BallPit.balls.length + " 顆彩球");
-        });
-        pit.appendChild(el);
-        this.balls.push(b);
-      },
-      drop(cx, cy) {
-        const pit = document.getElementById("window-ballpit");
-        if (!pit) return;
-        const w = Math.max(pit.clientWidth || 860, 260);
-        const h = Math.max(pit.clientHeight || 460, 240);
-        const size = Math.floor(Math.random() * 14) + 38;
-        const x = typeof cx === "number" ? Math.min(Math.max(cx - size / 2, 6), w - size - 6) : Math.random() * Math.max(w - size - 20, 12) + 10;
-        const y = typeof cy === "number" ? Math.min(Math.max(cy - size / 2, 6), h - size - 6) : 12;
-        this.spawn(x, y, size, (Math.random() - 0.5) * 3.2, Math.random() * 1.8 + 1.4, Math.floor(Math.random() * 3), true);
-        this.syncCount();
-        showToast("投入 1 顆彩球");
-      },
-      burst() {
-        for (let i = 0; i < 5; i++) {
-          setTimeout(function () { BallPit.drop(); }, i * 65);
+      });
+      return expanded;
+    }
+
+    function bindImageWithFallback(imgEl, urlList, fallbackDataUri) {
+      if (!imgEl) return;
+      const sources = expandImageSources(urlList);
+      let idx = 0;
+      function tryNext() {
+        if (idx < sources.length) {
+          const currentUrl = sources[idx];
+          idx += 1;
+          imgEl.onerror = tryNext;
+          imgEl.src = currentUrl;
+        } else {
+          imgEl.onerror = null;
+          imgEl.src = fallbackDataUri;
         }
-      },
-      reset() {
-        this.balls = this.balls.filter(function (b) {
-          if (b.isExtra && b.el && b.el.parentNode) {
-            b.el.parentNode.removeChild(b.el);
-            return false;
+      }
+
+      tryNext();
+    }
+
+    const BubbleAudio = {
+      ctx: null,
+      pop(pitchScale) {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!this.ctx) this.ctx = new AudioContextClass();
+          if (this.ctx.state === "suspended" && typeof this.ctx.resume === "function") {
+            this.ctx.resume().catch(function noop() {});
           }
-          return true;
-        });
-        this.syncCount();
-        showToast("已重設額外彩球");
-      },
-      syncCount() {
-        const chip = document.getElementById("ball-counter-chip");
-        if (chip) chip.textContent = "● " + this.balls.length + " 顆彩球";
-      },
-      loop() {
-        if (this.raf) cancelAnimationFrame(this.raf);
-        const tick = function () {
-          const pit = document.getElementById("window-ballpit");
-          if (pit) {
-            const w = Math.max(pit.clientWidth || 860, 200);
-            const h = Math.max(pit.clientHeight || 460, 200);
-            BallPit.balls.forEach(function (b) {
-              b.x += b.vx;
-              b.y += b.vy;
-              const maxX = Math.max(0, w - b.size);
-              const maxY = Math.max(0, h - b.size);
-              if (b.x <= 0) { b.x = 0; b.vx = Math.abs(b.vx); }
-              else if (b.x >= maxX) { b.x = maxX; b.vx = -Math.abs(b.vx); }
-              if (b.y <= 0) { b.y = 0; b.vy = Math.abs(b.vy); }
-              else if (b.y >= maxY) { b.y = maxY; b.vy = -Math.abs(b.vy); }
-              b.el.style.transform = "translate3d(" + b.x.toFixed(1) + "px," + b.y.toFixed(1) + "px,0)";
-            });
-          }
-          BallPit.raf = requestAnimationFrame(tick);
-        };
-        this.raf = requestAnimationFrame(tick);
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const baseFreq = 350 * (pitchScale || 1);
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.9, now + 0.08);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.065, now + 0.014);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.12);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        } catch (err) {}
       }
     };
 
-    function switchTab(key) {
-      ["about", "gallery", "movies", "links"].forEach(function (k) {
-        const panel = document.getElementById("tab-" + k);
-        if (panel) panel.classList.toggle("is-active", k === key);
+    const BallPit = {
+      items: [],
+      rafId: null,
+      maxSpheres: 26,
+
+      init() {
+        const container = document.getElementById("window-ballpit");
+        if (!container) return;
+        container.innerHTML = "";
+        this.items = [];
+        const rect = container.getBoundingClientRect();
+        const w = Math.max(rect.width || 880, 280);
+        const h = Math.max(rect.height || 500, 240);
+
+        INITIAL_SPHERES.forEach(function spawnSeed(seed) {
+          const x = Math.min(Math.max(seed.xRatio * w, 8), Math.max(8, w - seed.size - 8));
+          const y = Math.min(Math.max(seed.yRatio * h, 8), Math.max(8, h - seed.size - 8));
+          this.spawnSphere({ x: x, y: y, size: seed.size, vx: seed.vx, vy: seed.vy, gIdx: seed.gIdx, isExtra: false });
+        }, this);
+
+        this.updateCounter();
+        this.startLoop();
+      },
+
+      spawnSphere(opts) {
+        const container = document.getElementById("window-ballpit");
+        if (!container) return null;
+        if (this.items.length >= this.maxSpheres) {
+          const oldest = this.items.shift();
+          if (oldest && oldest.el && oldest.el.parentNode) oldest.el.parentNode.removeChild(oldest.el);
+        }
+        const el = document.createElement("div");
+        el.className = "pit-sphere";
+        el.style.width = opts.size + "px";
+        el.style.height = opts.size + "px";
+        el.style.background = SPHERE_GRADIENTS[opts.gIdx % SPHERE_GRADIENTS.length];
+        el.style.transform = "translate3d(" + opts.x + "px," + opts.y + "px,0)";
+
+        const sphere = { el: el, x: opts.x, y: opts.y, size: opts.size, vx: opts.vx, vy: opts.vy, gIdx: opts.gIdx, isExtra: Boolean(opts.isExtra) };
+        el.addEventListener("click", function onSphereClick(ev) {
+          ev.stopPropagation();
+          sphere.vx += (Math.random() - 0.5) * 4.4;
+          sphere.vy = -Math.max(2.6, Math.abs(sphere.vy) + 1.9);
+          BubbleAudio.pop(0.88 + (sphere.gIdx % 3) * 0.22);
+          setStatusBar("彩球彈跳！球池中目前共有 " + BallPit.items.length + " 顆彩球");
+        });
+
+        container.appendChild(el);
+        this.items.push(sphere);
+        return sphere;
+      },
+
+      dropOne(customX, customY, silent) {
+        const container = document.getElementById("window-ballpit");
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+        const w = Math.max(rect.width || 880, 260);
+        const h = Math.max(rect.height || 500, 220);
+        const size = Math.floor(Math.random() * 16) + 38;
+        const x = typeof customX === "number" ? Math.min(Math.max(customX - size / 2, 6), Math.max(6, w - size - 6)) : Math.floor(Math.random() * Math.max(w - size - 20, 16)) + 10;
+        const y = typeof customY === "number" ? Math.min(Math.max(customY - size / 2, 6), Math.max(6, h - size - 6)) : 12;
+        const vx = (Math.random() - 0.5) * 3.6;
+        const vy = Math.random() * 2.0 + 1.6;
+        const gIdx = Math.floor(Math.random() * SPHERE_GRADIENTS.length);
+        this.spawnSphere({ x: x, y: y, size: size, vx: vx, vy: vy, gIdx: gIdx, isExtra: true });
+        BubbleAudio.pop(0.94 + gIdx * 0.18);
+        this.updateCounter("● " + this.items.length + " 顆彩球");
+        if (!silent) {
+          setStatusBar("[-] 投入 1 顆彩球！球池目前共有 " + this.items.length + " 顆彩球");
+          showRetroToast("[-] 投入 1 顆彩球進球池");
+        }
+      },
+
+      tossBurst(count) {
+        const amount = Math.max(2, Math.min(8, Number(count) || 5));
+        for (let i = 0; i < amount; i += 1) {
+          setTimeout(function delayedDrop() {
+            BallPit.dropOne(undefined, undefined, true);
+            BallPit.updateCounter("● " + BallPit.items.length + " 顆彩球");
+          }, i * 70);
+        }
+        setStatusBar("[□] 拋出一把 " + amount + " 顆彩球進大球池！");
+        showRetroToast("[□] 拋出一把 " + amount + " 顆彩球！");
+      },
+
+      resetPool() {
+        const kept = [];
+        let cleared = 0;
+        this.items.forEach(function checkSphere(sp) {
+          if (sp.isExtra) {
+            cleared += 1;
+            if (sp.el && sp.el.parentNode) sp.el.parentNode.removeChild(sp.el);
+          } else {
+            kept.push(sp);
+          }
+        });
+        if (cleared > 0) {
+          this.items = kept;
+          this.updateCounter("● " + this.items.length + " 顆彩球");
+          setStatusBar("[×] 已清除 " + cleared + " 顆額外彩球，保留 " + this.items.length + " 顆基準彩球");
+          showRetroToast("[×] 已清除 " + cleared + " 顆額外彩球");
+        } else {
+          this.init();
+          setStatusBar("[×] 已重設大球池（" + this.items.length + " 顆彩球）");
+          showRetroToast("[×] 已重設大球池");
+        }
+        BubbleAudio.pop(0.76);
+      },
+
+      updateCounter(text) {
+        const chip = document.getElementById("ball-counter-chip");
+        if (chip) chip.textContent = text || ("● " + this.items.length + " 顆彩球");
+      },
+
+      startLoop() {
+        if (this.rafId) cancelAnimationFrame(this.rafId);
+        const step = function animateSpheres() {
+          const container = document.getElementById("window-ballpit");
+          if (container) {
+            const w = Math.max(container.clientWidth || 880, 200);
+            const h = Math.max(container.clientHeight || 480, 200);
+            for (let i = 0; i < BallPit.items.length; i += 1) {
+              const s = BallPit.items[i];
+              s.x += s.vx;
+              s.y += s.vy;
+              const maxX = Math.max(0, w - s.size);
+              const maxY = Math.max(0, h - s.size);
+              if (s.x <= 0) { s.x = 0; s.vx = Math.abs(s.vx); }
+              else if (s.x >= maxX) { s.x = maxX; s.vx = -Math.abs(s.vx); }
+              if (s.y <= 0) { s.y = 0; s.vy = Math.abs(s.vy); }
+              else if (s.y >= maxY) { s.y = maxY; s.vy = -Math.abs(s.vy); }
+
+              const speed = Math.hypot(s.vx, s.vy);
+              if (speed > 3.2) {
+                s.vx = (s.vx / speed) * 2.1;
+                s.vy = (s.vy / speed) * 2.1;
+              } else if (speed < 0.65) {
+                s.vx = (s.vx || 0.7) * 1.15;
+                s.vy = (s.vy || 0.7) * 1.15;
+              }
+
+              s.el.style.transform = "translate3d(" + s.x.toFixed(1) + "px," + s.y.toFixed(1) + "px,0)";
+            }
+          }
+          BallPit.rafId = requestAnimationFrame(step);
+        };
+        this.rafId = requestAnimationFrame(step);
+      }
+    };
+
+    function switchTab(tabKey) {
+      const allowedTabs = ["about", "gallery", "movies", "links"];
+      if (allowedTabs.indexOf(tabKey) === -1) return;
+      state.activeTab = tabKey;
+
+      allowedTabs.forEach(function togglePanel(key) {
+        const panel = document.getElementById("tab-" + key);
+        if (panel) panel.classList.toggle("is-active", key === tabKey);
       });
-      document.querySelectorAll("#paint-menubar .paint-menu-tab[data-tab]").forEach(function (btn) {
-        btn.classList.toggle("is-active", btn.dataset.tab === key);
+
+      document.querySelectorAll("#paint-menubar .paint-menu-tab[data-tab]").forEach(function syncTabBtn(btn) {
+        btn.classList.toggle("is-active", btn.dataset.tab === tabKey);
       });
     }
 
-    function renderAvatar() {
-      const img = document.getElementById("about-avatar-img");
-      const ch = document.getElementById("avatar-ch-text");
-      const idx = state.avatarIdx % 2;
-      const avatarUrl = idx === 0 ? "https://imgur.com/VPnaV20" : "https://imgur.com/K6FBrpe";
-      const labelTitle = idx === 0 ? "Q版 01" : "頭像 01";
-      bindImg(
-        img,
-        avatarUrl,
-        makeFallbackSvg(labelTitle, "CH-0" + (idx + 1), idx === 0 ? "#FB9966" : "#00AA90")
-      );
-      if (ch) ch.textContent = "AVATAR · CH-0" + (idx + 1);
+    function getWorkImages(work) {
+      if (!work) return [];
+      const rawList = Array.isArray(work.imageUrl) ? work.imageUrl : [work.imageUrl];
+      return rawList
+        .map(function trimUrl(u) { return String(u || "").trim(); })
+        .filter(function validUrl(u) { return Boolean(u) && u !== "https://imgur.com/undefined"; });
     }
 
-    function renderGallery() {
+    function getWorkActiveImage(work, subIdx) {
+      const imgs = getWorkImages(work);
+      if (imgs.length === 0) return "";
+      const safeSub = ((Number(subIdx || 0) % imgs.length) + imgs.length) % imgs.length;
+      return imgs[safeSub];
+    }
+
+    function openArtworkLightbox(index, subIdx) {
+      const list = state.galleryViewList && state.galleryViewList.length > 0
+        ? state.galleryViewList
+        : getCurrentGalleryItems();
+      if (!list || list.length === 0) return;
+
+      const total = list.length;
+      const safeIdx = ((index % total) + total) % total;
+      state.lightboxIndex = safeIdx;
+
+      const work = list[safeIdx];
+      const imgs = getWorkImages(work);
+      const safeSub = imgs.length > 0
+        ? (((typeof subIdx === "number" ? subIdx : (state.cardImageIndices[work.id] || 0)) % imgs.length) + imgs.length) % imgs.length
+        : 0;
+      state.lightboxSubIndex = safeSub;
+      if (work && work.id) {
+        state.cardImageIndices[work.id] = safeSub;
+      }
+
+      const catLabel = GALLERY_CATEGORY_LABELS[state.galleryFilter] || "全部 ALL";
+      const badgeText = work.categoryLabel || catLabel;
+      const chCode = "CH-" + String(safeIdx + 1).padStart(2, "0");
+
+      const modal = document.getElementById("artwork-lightbox");
+      const titleEl = document.getElementById("lightbox-title-text");
+      const chBadgeEl = document.getElementById("lightbox-ch-badge");
+      const catEl = document.getElementById("lightbox-cat-label");
+      const counterEl = document.getElementById("lightbox-index-counter");
+      const largeImg = document.getElementById("lightbox-large-img");
+      const descBox = document.getElementById("lightbox-description-box");
+      const subBar = document.getElementById("lightbox-subimages-bar");
+
+      if (titleEl) titleEl.textContent = work.title || badgeText;
+      if (chBadgeEl) chBadgeEl.textContent = chCode;
+      if (catEl) catEl.textContent = badgeText;
+      if (counterEl) {
+        const subSuffix = imgs.length > 1 ? (" · 圖 " + (safeSub + 1) + "/" + imgs.length) : "";
+        counterEl.textContent = (safeIdx + 1) + " / " + total + subSuffix;
+      }
+
+      if (descBox) {
+        if (work.description) {
+          descBox.style.display = "block";
+          descBox.textContent = "介紹：" + work.description;
+        } else {
+          descBox.style.display = "none";
+          descBox.textContent = "";
+        }
+      }
+
+      if (subBar) {
+        if (imgs.length > 1) {
+          subBar.style.display = "flex";
+          subBar.innerHTML =
+            "<span class='mono-font' style='font-size:11px; color:var(--teal); font-weight:700;'>切換圖片：</span>" +
+            imgs.map(function buildSubBtn(_, sIdx) {
+              const activeCls = sIdx === safeSub ? " retro-btn--coral" : "";
+              return "<button type='button' class='retro-btn mono-font" + activeCls + "' style='font-size:10.5px; padding:3px 8px;' data-lightbox-sub='" + sIdx + "'>圖 " + (sIdx + 1) + "</button>";
+            }).join("");
+        } else {
+          subBar.style.display = "none";
+          subBar.innerHTML = "";
+        }
+      }
+
+      if (largeImg) {
+        largeImg.alt = work.title || badgeText;
+        const targetSrc = getWorkActiveImage(work, safeSub);
+        bindImageWithFallback(
+          largeImg,
+          targetSrc,
+          buildCrtArtworkFallbackSvg(work.title || badgeText, badgeText, work.accent)
+        );
+      }
+
+      if (modal) modal.classList.add("is-open");
+      BubbleAudio.pop(1.05);
+      setStatusBar("正在檢視大圖：" + (work.title || badgeText) + "（" + (safeIdx + 1) + " / " + total + "）");
+    }
+
+    function stepArtworkLightbox(delta) {
+      const list = state.galleryViewList && state.galleryViewList.length > 0
+        ? state.galleryViewList
+        : getCurrentGalleryItems();
+      if (!list || list.length === 0) return;
+
+      const currentIdx = state.lightboxIndex < 0 ? 0 : state.lightboxIndex;
+      const currentWork = list[currentIdx];
+      const currentImgs = getWorkImages(currentWork);
+
+      if (currentImgs.length > 1) {
+        const nextSub = state.lightboxSubIndex + delta;
+        if (nextSub >= 0 && nextSub < currentImgs.length) {
+          openArtworkLightbox(currentIdx, nextSub);
+          return;
+        }
+      }
+
+      const nextIdx = ((currentIdx + delta) % list.length + list.length) % list.length;
+      const nextWork = list[nextIdx];
+      const nextImgs = getWorkImages(nextWork);
+      const startSub = delta < 0 && nextImgs.length > 0 ? nextImgs.length - 1 : 0;
+      openArtworkLightbox(nextIdx, startSub);
+    }
+
+    function closeArtworkLightbox() {
+      const modal = document.getElementById("artwork-lightbox");
+      if (modal && modal.classList.contains("is-open")) {
+        modal.classList.remove("is-open");
+        state.lightboxIndex = -1;
+        setStatusBar("已關閉作品大圖檢視");
+      }
+    }
+
+    function renderGalleryTab() {
       const grid = document.getElementById("gallery-crt-grid");
       if (!grid) return;
-      const list = state.filter === "ALL"
-        ? PREVIEW_DATA.gallery
-        : PREVIEW_DATA.gallery.filter(function (w) { return w.category === state.filter; });
-      state.viewList = list;
+      const catLabel = GALLERY_CATEGORY_LABELS[state.galleryFilter] || "全部 ALL";
+      const items = getCurrentGalleryItems();
+      state.galleryViewList = items;
 
-      grid.innerHTML = list.map(function (w, idx) {
-        const ch = "CH-" + String(idx + 1).padStart(2, "0");
-        const fb = makeFallbackSvg(w.title, w.categoryLabel, w.accent);
-        return (
-          "<article class='crt-tv-unit interactive-card'>" +
-            "<div id='tv-" + escapeAttr(w.id) + "' class='crt-monitor' data-open-idx='" + idx + "' title='點擊觀看大圖'>" +
-              "<img src='" + escapeAttr(fb) + "' alt='" + escapeAttr(w.title) + "' />" +
+      if (items.length === 0) {
+        const emptySvg = buildCrtArtworkFallbackSvg("V皮集中 · 暫無項目", catLabel, "#00AA90");
+        grid.innerHTML =
+          "<article class='crt-tv-unit interactive-card' style='grid-column: 1 / -1;'>" +
+            "<div class='crt-monitor' style='aspect-ratio: 16 / 5; display:flex; align-items:center; justify-content:center;'>" +
+              "<img src='" + escapeAttr(emptySvg) + "' alt='" + escapeAttr(catLabel) + "' />" +
               "<div class='crt-scanline-overlay'></div>" +
             "</div>" +
             "<div class='crt-panel-deck'>" +
-              "<div style='display:flex; align-items:center; justify-content:space-between; gap:6px;'>" +
-                "<span class='crt-channel-tag mono-font'>" + ch + "</span>" +
-                "<span style='font-size:12px; font-weight:800; color:var(--coral); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;'>" + escapeHtml(w.title) + "</span>" +
+              "<div class='crt-deck-header'>" +
+                "<div style='display:flex; align-items:center; gap:7px;'>" +
+                  "<span class='crt-channel-tag mono-font'>VTUBER</span>" +
+                  "<h3 style='margin:0; font-size:13px; font-weight:800; color:var(--coral);'>" + escapeHtml(catLabel) + "</h3>" +
+                "</div>" +
+                "<span class='mono-font' style='font-size:11px; color:var(--teal); font-weight:700;'>0 ITEMS</span>" +
               "</div>" +
-              "<div style='display:flex; align-items:center; justify-content:space-between; margin-top:6px;'>" +
-                "<span style='font-size:11px; color:var(--teal); font-weight:700;'>" + escapeHtml(w.categoryLabel) + "</span>" +
-                "<button type='button' class='retro-btn' style='font-size:10px; padding:2px 7px;' data-open-idx='" + idx + "'>放大檢視</button>" +
+              "<p style='margin:6px 0 0; font-size:12px; color:var(--teal);'>「" + escapeHtml(catLabel) + "」分類目前無項目。</p>" +
+            "</div>" +
+          "</article>";
+        return;
+      }
+
+      grid.innerHTML = items.map(function buildGalleryTvCard(work, idx) {
+        const chCode = "CH-" + String(idx + 1).padStart(2, "0");
+        const badgeText = work.categoryLabel || catLabel;
+        const imgs = getWorkImages(work);
+        const subIdx = imgs.length > 0 ? (((state.cardImageIndices[work.id] || 0) % imgs.length) + imgs.length) % imgs.length : 0;
+        const fallbackSvg = buildCrtArtworkFallbackSvg(work.title || badgeText, badgeText, work.accent);
+
+        const multiControls = imgs.length > 1
+          ? "<div style='display:flex; align-items:center; justify-content:space-between; gap:4px; margin-top:6px; padding-top:5px; border-top:1px dashed var(--teal);'>" +
+              "<button type='button' class='retro-btn' style='font-size:10px; padding:2px 6px;' data-cycle-work='" + escapeAttr(work.id || String(idx)) + "' data-cycle-dir='-1'>◀</button>" +
+              "<span class='mono-font' style='font-size:10px; color:var(--coral); font-weight:700;'>圖 " + (subIdx + 1) + " / " + imgs.length + "</span>" +
+              "<button type='button' class='retro-btn retro-btn--teal' style='font-size:10px; padding:2px 6px;' data-cycle-work='" + escapeAttr(work.id || String(idx)) + "' data-cycle-dir='1'>▶</button>" +
+            "</div>"
+          : "";
+
+        const descHtml = work.description
+          ? "<p style='margin:6px 0 0; font-size:11px; line-height:1.5; color:var(--coral);'>" + escapeHtml(work.description) + "</p>"
+          : "";
+
+        return (
+          "<article class='crt-tv-unit interactive-card'>" +
+            "<div id='gallery-screen-" + escapeAttr(work.id || String(idx)) + "' data-open-lightbox='" + idx + "' title='點擊觀看大圖' class='crt-monitor'>" +
+              "<img src='" + escapeAttr(fallbackSvg) + "' alt='" + escapeAttr(work.title || badgeText) + "' />" +
+              "<div class='crt-scanline-overlay'></div>" +
+            "</div>" +
+            "<div class='crt-panel-deck'>" +
+              "<div class='crt-deck-header'>" +
+                "<div style='display:flex; align-items:center; gap:6px; min-width:0;'>" +
+                  "<span class='crt-channel-tag mono-font'>" + chCode + "</span>" +
+                  "<h3 style='margin:0; font-size:12.5px; font-weight:800; color:var(--coral); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer;' data-open-lightbox='" + idx + "'>" + escapeHtml(work.title || badgeText) + "</h3>" +
+                "</div>" +
+                "<span class='mono-font' style='font-size:10px; color:var(--teal); font-weight:700;'>CRT</span>" +
               "</div>" +
+              descHtml +
+              "<div style='display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:6px;'>" +
+                "<span style='font-size:11px; color:var(--teal); font-weight:700;'>" + escapeHtml(badgeText) + "</span>" +
+                "<button type='button' class='retro-btn' style='font-size:10px; padding:2px 7px;' data-open-lightbox='" + idx + "'>放大檢視</button>" +
+              "</div>" +
+              multiControls +
             "</div>" +
           "</article>"
         );
       }).join("");
 
-      list.forEach(function (w) {
-        const box = document.getElementById("tv-" + w.id);
-        const img = box ? box.querySelector("img") : null;
-        bindImg(img, w.imageUrl, makeFallbackSvg(w.title, w.categoryLabel, w.accent));
+      items.forEach(function applyGalleryImage(work, idx) {
+        const screen = document.getElementById("gallery-screen-" + (work.id || String(idx)));
+        const img = screen ? screen.querySelector("img") : null;
+        const badgeText = work.categoryLabel || catLabel;
+        const subIdx = state.cardImageIndices[work.id] || 0;
+        const activeUrl = getWorkActiveImage(work, subIdx);
+        bindImageWithFallback(img, activeUrl, buildCrtArtworkFallbackSvg(work.title || badgeText, badgeText, work.accent));
       });
     }
 
-    function openLightbox(idx) {
-      const list = state.viewList;
-      if (!list || !list.length) return;
-      const total = list.length;
-      const safe = ((idx % total) + total) % total;
-      state.lightboxIdx = safe;
-      const work = list[safe];
-
-      document.getElementById("lightbox-ch-badge").textContent = "CH-" + String(safe + 1).padStart(2, "0");
-      document.getElementById("lightbox-title-text").textContent = work.title;
-      document.getElementById("lightbox-cat-label").textContent = work.categoryLabel;
-      document.getElementById("lightbox-index-counter").textContent = (safe + 1) + " / " + total;
-
-      const img = document.getElementById("lightbox-large-img");
-      img.alt = work.title;
-      bindImg(img, work.imageUrl, makeFallbackSvg(work.title, work.categoryLabel, work.accent));
-
-      document.getElementById("artwork-lightbox").classList.add("is-open");
-      setStatus("正在檢視大圖：" + work.title + "（" + (safe + 1) + " / " + total + "）");
+    function updateAvatarMonitor() {
+      const avatarImg = document.getElementById("about-avatar-img");
+      const chText = document.getElementById("avatar-ch-text");
+      const urls = PREVIEW_DATA.avatars || [];
+      const poolLen = Math.max(urls.length, 2);
+      const idx = ((state.avatarChannelIdx % poolLen) + poolLen) % poolLen;
+      bindImageWithFallback(avatarImg, urls[idx] || "", buildAvatarFallbackSvg(idx));
+      if (chText) chText.textContent = "AVATAR · CH-0" + (idx + 1);
     }
 
-    function stepLightbox(delta) {
-      if (state.lightboxIdx < 0) return;
-      openLightbox(state.lightboxIdx + delta);
+    function getCurrentGalleryItems() {
+      if (!Array.isArray(PREVIEW_DATA.gallery)) return [];
+      return state.galleryFilter === "ALL"
+        ? PREVIEW_DATA.gallery
+        : PREVIEW_DATA.gallery.filter(function matchCategory(work) {
+            return work && work.category === state.galleryFilter;
+          });
     }
 
-    function closeLightbox() {
-      document.getElementById("artwork-lightbox").classList.remove("is-open");
-      state.lightboxIdx = -1;
-    }
-
-    function buildVideoIframe(vid) {
+    function buildCompatibleEmbedNode(videoItem) {
       const iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(vid.youtubeId) + "?rel=0";
-      iframe.title = vid.title;
+      const ytId = encodeURIComponent((videoItem && videoItem.youtubeId) || "hyzdmoD2zoU");
+      iframe.src = "https://www.youtube.com/embed/" + ytId + "?rel=0";
+      iframe.title = (videoItem && videoItem.title) || "YouTube Video";
       iframe.style.width = "100%";
       iframe.style.height = "100%";
       iframe.style.border = "0";
@@ -1348,215 +1660,332 @@
       return iframe;
     }
 
-    function renderMovies() {
-      const pills = document.getElementById("movie-channel-pills");
-      const cards = document.getElementById("movie-channel-cards");
-      const list = PREVIEW_DATA.videos || [];
-      if (!list.length) return;
+    function renderMoviesTab() {
+      const pillsBar = document.getElementById("movie-channel-pills");
+      const cardsGrid = document.getElementById("movie-channel-cards");
+      const videos = PREVIEW_DATA.videos;
+      if (!videos || videos.length === 0) return;
 
-      const idx = ((state.movieIdx % list.length) + list.length) % list.length;
-      state.movieIdx = idx;
-      const cur = list[idx];
+      const idx = ((state.movieChannelIdx % videos.length) + videos.length) % videos.length;
+      state.movieChannelIdx = idx;
+      const current = videos[idx];
 
-      if (pills) {
-        pills.innerHTML = list.map(function (v, i) {
-          return "<button type='button' class='filter-chip mono-font" + (i === idx ? " is-active" : "") + "' data-movie-ch='" + i + "'>CH-" + String(i + 1).padStart(2, "0") + "</button>";
+      if (pillsBar) {
+        pillsBar.innerHTML = videos.map(function buildPill(vid, i) {
+          const code = "CH-" + String(i + 1).padStart(2, "0");
+          return "<button type='button' class='filter-chip mono-font" + (i === idx ? " is-active" : "") + "' data-movie-ch='" + i + "'>" + code + "</button>";
         }).join("");
       }
 
       const numEl = document.getElementById("movie-ch-num");
       const titleEl = document.getElementById("movie-ch-title");
       const descEl = document.getElementById("movie-ch-desc");
-      const extEl = document.getElementById("movie-external-link");
-      const mainMon = document.getElementById("movie-main-monitor");
+      const monitor = document.getElementById("movie-main-monitor");
+      const extLink = document.getElementById("movie-external-link");
 
       if (numEl) numEl.textContent = String(idx + 1).padStart(2, "0");
-      if (titleEl) titleEl.textContent = cur.title;
-      if (descEl) descEl.textContent = cur.description;
-      if (extEl) extEl.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(cur.youtubeId);
-      if (mainMon) {
-        mainMon.innerHTML = "";
-        mainMon.appendChild(buildVideoIframe(cur));
+      if (titleEl) titleEl.textContent = current.title;
+      if (descEl) descEl.textContent = current.description;
+      if (extLink) {
+        extLink.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(current.youtubeId);
       }
 
-      if (cards) {
-        cards.innerHTML = list.map(function (v, i) {
+      if (monitor) {
+        monitor.innerHTML = "";
+        monitor.appendChild(buildCompatibleEmbedNode(current));
+      }
+
+      if (cardsGrid) {
+        cardsGrid.innerHTML = videos.map(function buildChannelCard(vid, i) {
           const code = "CH-" + String(i + 1).padStart(2, "0");
-          const active = i === idx;
+          const isCurrent = i === idx;
           return (
             "<article class='crt-tv-unit interactive-card'>" +
-              "<div id='movie-card-tv-" + i + "' class='crt-monitor' style='aspect-ratio:16/10;'></div>" +
+              "<div id='movie-card-screen-" + i + "' class='crt-monitor' style='aspect-ratio:16/10;'></div>" +
               "<div class='crt-panel-deck'>" +
-                "<div style='display:flex; align-items:center; justify-content:space-between; gap:6px;'>" +
-                  "<span class='crt-channel-tag mono-font'>" + code + "</span>" +
-                  "<span class='mono-font' style='font-size:10.5px; color:var(--teal); font-weight:700;'>" + escapeHtml(v.duration) + "</span>" +
+                "<div class='crt-deck-header'>" +
+                  "<div style='display:flex; align-items:center; gap:6px; min-width:0;'>" +
+                    "<span class='crt-channel-tag mono-font'>" + code + "</span>" +
+                    "<h3 style='margin:0; font-size:12.5px; font-weight:800; color:var(--coral); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;'>" + escapeHtml(vid.title) + "</h3>" +
+                  "</div>" +
+                  "<span class='mono-font' style='font-size:10px; color:var(--teal); font-weight:700;'>" + escapeHtml(vid.duration) + "</span>" +
                 "</div>" +
-                "<div style='margin-top:5px; font-size:12px; font-weight:800; color:var(--coral); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;'>" + escapeHtml(v.title) + "</div>" +
-                "<div style='margin-top:7px; display:flex; gap:6px;'>" +
-                  "<button type='button' class='retro-btn " + (active ? "retro-btn--teal" : "retro-btn--coral") + "' style='font-size:10px; padding:3px 8px;' data-select-movie='" + i + "'>" + (active ? "● 主螢幕播放中" : "切換主螢幕") + "</button>" +
+                "<div style='display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;'>" +
+                  "<button type='button' class='retro-btn" + (isCurrent ? " retro-btn--teal" : " retro-btn--coral") + "' style='font-size:10.5px; padding:4px 9px;' data-select-movie-ch='" + i + "'>" + (isCurrent ? "● 主螢幕播放中" : "切換播放") + "</button>" +
+                  "<a href='https://www.youtube.com/watch?v=" + encodeURIComponent(vid.youtubeId) + "' target='_blank' rel='noopener noreferrer' class='retro-btn' style='font-size:10.5px; padding:4px 8px;'>↗ YT</a>" +
                 "</div>" +
               "</div>" +
             "</article>"
           );
         }).join("");
 
-        list.forEach(function (v, i) {
-          const box = document.getElementById("movie-card-tv-" + i);
-          if (box) {
-            box.innerHTML = "";
-            box.appendChild(buildVideoIframe(v));
-          }
+        videos.forEach(function mountCardEmbed(vid, i) {
+          const screen = document.getElementById("movie-card-screen-" + i);
+          if (!screen) return;
+          screen.innerHTML = "";
+          screen.appendChild(buildCompatibleEmbedNode(vid));
         });
       }
     }
 
-    function selectMovieChannel(i) {
-      const len = (PREVIEW_DATA.videos || []).length;
-      if (!len) return;
-      state.movieIdx = ((i % len) + len) % len;
-      renderMovies();
-      setStatus("已切換至影院頻道 CH-" + String(state.movieIdx + 1).padStart(2, "0"));
+    function setMovieChannel(index) {
+      const total = PREVIEW_DATA.videos.length;
+      if (total === 0) return;
+      state.movieChannelIdx = ((index % total) + total) % total;
+      renderMoviesTab();
+      setStatusBar("已切換至影院頻道 CH-" + String(state.movieChannelIdx + 1).padStart(2, "0"));
     }
 
-    function renderLinks() {
-      const sGrid = document.getElementById("links-social-grid");
-      const cGrid = document.getElementById("links-copy-grid");
+    function renderLinksTab() {
+      const socialGrid = document.getElementById("links-social-grid");
+      const copyGrid = document.getElementById("links-copy-grid");
+      const validAccents = ["#FB9966", "#00AA90", "#005CAF"];
 
-      if (sGrid) {
-        sGrid.innerHTML = PREVIEW_DATA.links.map(function (l) {
+      if (socialGrid) {
+        socialGrid.innerHTML = PREVIEW_DATA.links.map(function buildSocialTile(link) {
+          const dotBg = validAccents.indexOf(String(link.accent || "").toUpperCase()) !== -1
+            ? String(link.accent).toUpperCase()
+            : "#FB9966";
           return (
-            "<a href='" + escapeAttr(l.url) + "' target='_blank' rel='noopener noreferrer' class='social-link-tile interactive-card'>" +
+            "<a href='" + escapeAttr(link.url) + "' target='_blank' rel='noopener noreferrer' class='social-link-tile interactive-card'>" +
               "<div style='min-width:0;'>" +
-                "<div style='font-size:13.5px; font-weight:800; color:var(--coral);'>" + escapeHtml(l.name) + "</div>" +
-                "<div class='mono-font' style='font-size:11.5px; color:var(--teal); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;'>" + escapeHtml(l.handle) + "</div>" +
+                "<div style='font-size:13.5px; font-weight:800; color:var(--coral);'>" + escapeHtml(link.name) + "</div>" +
+                "<div class='mono-font' style='font-size:11.5px; color:var(--teal); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;'>" + escapeHtml(link.handle) + "</div>" +
               "</div>" +
-              "<span style='width:12px; height:12px; border-radius:50%; background:" + escapeAttr(l.accent) + "; border:1.5px solid var(--coral); flex-shrink:0;'></span>" +
+              "<span style='width:12px; height:12px; border-radius:50%; border:1.5px solid var(--coral); background:" + dotBg + "; flex-shrink:0;'></span>" +
             "</a>"
           );
         }).join("");
       }
 
-      if (cGrid) {
-        cGrid.innerHTML = PREVIEW_DATA.copyContacts.map(function (c, i) {
+      if (copyGrid) {
+        const copyHtml = PREVIEW_DATA.copyContacts.map(function buildCopyTile(entry, i) {
           return (
             "<div class='copy-tile interactive-card'>" +
               "<div style='min-width:0;'>" +
-                "<div class='mono-font' style='font-size:10.5px; color:var(--teal); font-weight:700;'>" + escapeHtml(c.label) + "</div>" +
-                "<div class='mono-font' style='font-size:12.5px; font-weight:800; color:var(--coral); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;'>" + escapeHtml(c.value) + "</div>" +
+                "<div class='mono-font' style='font-size:10.5px; color:var(--teal); font-weight:700;'>" + escapeHtml(entry.label) + "</div>" +
+                "<div class='mono-font' style='font-size:12.5px; font-weight:800; color:var(--coral); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;'>" + escapeHtml(entry.value) + "</div>" +
               "</div>" +
-              "<button type='button' class='retro-btn " + escapeAttr(c.btnClass) + "' data-copy='" + i + "'>複製</button>" +
+              "<button type='button' class='retro-btn " + escapeAttr(entry.btnClass || "retro-btn--coral") + "' data-copy-idx='" + i + "' style='flex-shrink:0;'>複製</button>" +
             "</div>"
           );
         }).join("");
+
+        copyGrid.innerHTML = copyHtml;
+        const aboutCopyGrid = document.getElementById("about-copy-grid");
+        if (aboutCopyGrid) {
+          aboutCopyGrid.innerHTML = copyHtml;
+        }
       }
     }
 
-    function copyVal(text, btn) {
-      let ok = false;
+    function copyTextToClipboard(text, btnEl) {
+      const value = String(text || "");
+      let success = false;
       try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        ok = Boolean(document.execCommand("copy"));
-        document.body.removeChild(ta);
-      } catch (e) {
-        ok = false;
+        const tempInput = document.createElement("textarea");
+        tempInput.value = value;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        success = Boolean(document.execCommand("copy"));
+        document.body.removeChild(tempInput);
+      } catch (err) {
+        success = false;
       }
-      if (btn) {
-        const orig = btn.textContent;
-        btn.textContent = ok ? "已複製 ✓" : "複製";
-        setTimeout(function () { btn.textContent = orig; }, 1500);
+
+      if (btnEl) {
+        const prevText = btnEl.dataset.prevLabel || btnEl.textContent;
+        btnEl.dataset.prevLabel = prevText;
+        btnEl.textContent = success ? "已複製 ✓" : "複製";
+        setTimeout(function restoreLabel() {
+          btnEl.textContent = prevText;
+        }, 1600);
       }
-      showToast(ok ? "已複製：" + text : "請手動複製");
+
+      if (success) {
+        showRetroToast("已複製：" + value);
+        setStatusBar("已複製到剪貼簿：" + value);
+      } else {
+        showRetroToast("請手動選取文字複製");
+      }
     }
 
-    function boot() {
-      renderAvatar();
-      renderGallery();
-      renderMovies();
-      renderLinks();
-      BallPit.init();
+    function bindEvents() {
+      const dropBtn = document.getElementById("btn-ctrl-drop");
+      const burstBtn = document.getElementById("btn-ctrl-burst");
+      const resetBtn = document.getElementById("btn-ctrl-reset");
+      if (dropBtn) dropBtn.addEventListener("click", function () { BallPit.dropOne(); });
+      if (burstBtn) burstBtn.addEventListener("click", function () { BallPit.tossBurst(5); });
+      if (resetBtn) resetBtn.addEventListener("click", function () { BallPit.resetPool(); });
 
-      document.getElementById("btn-ctrl-drop").addEventListener("click", function () { BallPit.drop(); });
-      document.getElementById("btn-ctrl-burst").addEventListener("click", function () { BallPit.burst(); });
-      document.getElementById("btn-ctrl-reset").addEventListener("click", function () { BallPit.reset(); });
-      document.getElementById("window-ballpit").addEventListener("click", function (ev) {
-        const r = this.getBoundingClientRect();
-        BallPit.drop(ev.clientX - r.left, ev.clientY - r.top);
-      });
-
-      document.getElementById("avatar-crt-trigger").addEventListener("click", function () {
-        state.avatarIdx += 1;
-        renderAvatar();
-      });
-
-      document.getElementById("paint-menubar").addEventListener("click", function (ev) {
-        const b = ev.target.closest("[data-tab]");
-        if (b) switchTab(b.dataset.tab);
-      });
-
-      document.getElementById("gallery-filters").addEventListener("click", function (ev) {
-        const c = ev.target.closest("[data-filter]");
-        if (!c) return;
-        state.filter = c.dataset.filter;
-        document.querySelectorAll("#gallery-filters .filter-chip").forEach(function (n) {
-          n.classList.toggle("is-active", n.dataset.filter === state.filter);
+      const ballpitCanvas = document.getElementById("window-ballpit");
+      if (ballpitCanvas) {
+        ballpitCanvas.addEventListener("click", function (ev) {
+          const rect = ballpitCanvas.getBoundingClientRect();
+          BallPit.dropOne(ev.clientX - rect.left, ev.clientY - rect.top, false);
         });
-        renderGallery();
-        setStatus("已切換至分類：" + (CATEGORY_LABELS[state.filter] || state.filter));
-      });
+      }
+
+      const avatarTrigger = document.getElementById("avatar-crt-trigger");
+      if (avatarTrigger) {
+        avatarTrigger.addEventListener("click", function () {
+          state.avatarChannelIdx += 1;
+          updateAvatarMonitor();
+          BubbleAudio.pop(1.12);
+          setStatusBar("已切換頭像小電視頻道至 CH-0" + ((state.avatarChannelIdx % 2) + 1));
+        });
+      }
+
+      const menubar = document.getElementById("paint-menubar");
+      if (menubar) {
+        menubar.addEventListener("click", function (ev) {
+          const tabBtn = ev.target.closest("[data-tab]");
+          if (tabBtn && tabBtn.dataset.tab) {
+            switchTab(tabBtn.dataset.tab);
+            setStatusBar("目前開啟分頁：" + tabBtn.textContent.trim());
+          }
+        });
+      }
+
+      const filterGroup = document.getElementById("gallery-filters");
+      if (filterGroup) {
+        filterGroup.addEventListener("click", function (ev) {
+          const chip = ev.target.closest("[data-filter]");
+          if (!chip || !chip.dataset.filter) return;
+          state.galleryFilter = chip.dataset.filter;
+          filterGroup.querySelectorAll(".filter-chip").forEach(function (node) {
+            node.classList.toggle("is-active", node.dataset.filter === state.galleryFilter);
+          });
+          renderGalleryTab();
+          const label = GALLERY_CATEGORY_LABELS[state.galleryFilter] || state.galleryFilter;
+          setStatusBar("球池分類已切換為：" + label);
+        });
+      }
 
       document.addEventListener("click", function (ev) {
-        const jump = ev.target.closest("[data-jump-tab]");
-        if (jump) {
-          switchTab(jump.dataset.jumpTab);
+        const cycleBtn = ev.target.closest("[data-cycle-work]");
+        if (cycleBtn && cycleBtn.dataset.cycleWork) {
+          const workId = cycleBtn.dataset.cycleWork;
+          const dir = Number(cycleBtn.dataset.cycleDir) || 1;
+          const targetWork = PREVIEW_DATA.gallery.find(function matchId(w) { return w.id === workId; });
+          const imgs = getWorkImages(targetWork);
+          if (targetWork && imgs.length > 0) {
+            const currentSub = state.cardImageIndices[workId] || 0;
+            const nextSub = ((currentSub + dir) % imgs.length + imgs.length) % imgs.length;
+            state.cardImageIndices[workId] = nextSub;
+            renderGalleryTab();
+            BubbleAudio.pop(1.02 + nextSub * 0.08);
+            setStatusBar(targetWork.title + " 已切換至第 " + (nextSub + 1) + " / " + imgs.length + " 張圖片");
+          }
           return;
         }
-        const openEl = ev.target.closest("[data-open-idx]");
-        if (openEl) {
-          openLightbox(Number(openEl.dataset.openIdx));
+
+        const subPickBtn = ev.target.closest("[data-lightbox-sub]");
+        if (subPickBtn && typeof subPickBtn.dataset.lightboxSub !== "undefined") {
+          const sIdx = Number(subPickBtn.dataset.lightboxSub);
+          if (!Number.isNaN(sIdx) && state.lightboxIndex >= 0) {
+            openArtworkLightbox(state.lightboxIndex, sIdx);
+          }
           return;
         }
-        const mPill = ev.target.closest("[data-movie-ch]");
-        if (mPill) {
-          selectMovieChannel(Number(mPill.dataset.movieCh));
+
+        const lightboxTarget = ev.target.closest("[data-open-lightbox]");
+        if (lightboxTarget && typeof lightboxTarget.dataset.openLightbox !== "undefined") {
+          const idx = Number(lightboxTarget.dataset.openLightbox);
+          if (!Number.isNaN(idx)) {
+            openArtworkLightbox(idx);
+            return;
+          }
+        }
+
+        const jumpBtn = ev.target.closest("[data-jump-tab]");
+        if (jumpBtn && jumpBtn.dataset.jumpTab) {
+          switchTab(jumpBtn.dataset.jumpTab);
           return;
         }
-        const mSel = ev.target.closest("[data-select-movie]");
-        if (mSel) {
-          selectMovieChannel(Number(mSel.dataset.selectMovie));
+
+        const chPill = ev.target.closest("[data-movie-ch]");
+        if (chPill && chPill.dataset.movieCh) {
+          const chIdx = Number(chPill.dataset.movieCh);
+          if (!Number.isNaN(chIdx)) setMovieChannel(chIdx);
           return;
         }
-        const cp = ev.target.closest("[data-copy]");
-        if (cp) {
-          const item = PREVIEW_DATA.copyContacts[Number(cp.dataset.copy)];
-          if (item) copyVal(item.value, cp);
+
+        const cardSelectCh = ev.target.closest("[data-select-movie-ch]");
+        if (cardSelectCh && cardSelectCh.dataset.selectMovieCh) {
+          const chIdx = Number(cardSelectCh.dataset.selectMovieCh);
+          if (!Number.isNaN(chIdx)) setMovieChannel(chIdx);
+          return;
+        }
+
+        const copyBtn = ev.target.closest("[data-copy-idx]");
+        if (copyBtn && copyBtn.dataset.copyIdx) {
+          const idx = Number(copyBtn.dataset.copyIdx);
+          const item = PREVIEW_DATA.copyContacts[idx];
+          if (item) copyTextToClipboard(item.value, copyBtn);
         }
       });
 
-      document.getElementById("btn-lightbox-close").addEventListener("click", closeLightbox);
-      document.getElementById("btn-lightbox-prev").addEventListener("click", function () { stepLightbox(-1); });
-      document.getElementById("btn-lightbox-next").addEventListener("click", function () { stepLightbox(1); });
-      document.getElementById("btn-movie-prev").addEventListener("click", function () { selectMovieChannel(state.movieIdx - 1); });
-      document.getElementById("btn-movie-next").addEventListener("click", function () { selectMovieChannel(state.movieIdx + 1); });
-      document.getElementById("artwork-lightbox").addEventListener("click", function (ev) {
-        if (ev.target === this) closeLightbox();
-      });
+      const lightboxModal = document.getElementById("artwork-lightbox");
+      const lightboxCloseBtn = document.getElementById("btn-lightbox-close");
+      const lightboxPrevBtn = document.getElementById("btn-lightbox-prev");
+      const lightboxNextBtn = document.getElementById("btn-lightbox-next");
+
+      if (lightboxCloseBtn) {
+        lightboxCloseBtn.addEventListener("click", function () { closeArtworkLightbox(); });
+      }
+      if (lightboxPrevBtn) {
+        lightboxPrevBtn.addEventListener("click", function () { stepArtworkLightbox(-1); });
+      }
+      if (lightboxNextBtn) {
+        lightboxNextBtn.addEventListener("click", function () { stepArtworkLightbox(1); });
+      }
+      if (lightboxModal) {
+        lightboxModal.addEventListener("click", function (ev) {
+          if (ev.target === lightboxModal) {
+            closeArtworkLightbox();
+          }
+        });
+      }
+
       document.addEventListener("keydown", function (ev) {
-        if (!document.getElementById("artwork-lightbox").classList.contains("is-open")) return;
-        if (ev.key === "Escape") closeLightbox();
-        else if (ev.key === "ArrowLeft") stepLightbox(-1);
-        else if (ev.key === "ArrowRight") stepLightbox(1);
+        const modal = document.getElementById("artwork-lightbox");
+        if (!modal || !modal.classList.contains("is-open")) return;
+        if (ev.key === "Escape") {
+          closeArtworkLightbox();
+        } else if (ev.key === "ArrowLeft") {
+          stepArtworkLightbox(-1);
+        } else if (ev.key === "ArrowRight") {
+          stepArtworkLightbox(1);
+        }
       });
+
+      const prevMovieBtn = document.getElementById("btn-movie-prev");
+      const nextMovieBtn = document.getElementById("btn-movie-next");
+      if (prevMovieBtn) prevMovieBtn.addEventListener("click", function () { setMovieChannel(state.movieChannelIdx - 1); });
+      if (nextMovieBtn) nextMovieBtn.addEventListener("click", function () { setMovieChannel(state.movieChannelIdx + 1); });
+    }
+
+    function initApp() {
+      try {
+        updateAvatarMonitor();
+        renderGalleryTab();
+        renderMoviesTab();
+        renderLinksTab();
+        bindEvents();
+        BallPit.init();
+      } catch (err) {
+        showRetroToast("頁面載入時發生異常，請重新整理");
+      }
     }
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", boot);
+      document.addEventListener("DOMContentLoaded", initApp);
     } else {
-      boot();
+      initApp();
     }
   </script>
 </body>
